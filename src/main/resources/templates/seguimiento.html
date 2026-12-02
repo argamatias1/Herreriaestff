@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Seguimiento de tu pedido</title>
+</head>
+<body>
+<main class="contenedor">
+    <div class="encabezado-pedido">
+        <h1 class="titulo" th:text="${pedido.productoNombre}">Producto</h1>
+        <span class="estado" th:classappend="'estado-' + ${pedido.estado.cssClass}" th:text="${pedido.estado.etiqueta}">Nuevo</span>
+    </div>
+    <p class="texto-secundario" th:text="'Pedido de ' + ${pedido.clienteNombre} + ' · ' + ${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy')}">Pedido</p>
+
+    <section class="tarjeta tarjeta--2 estimado">
+        <span class="estimado__etiqueta" th:text="${pedido.precioFinal != null} ? 'Presupuesto final' : 'Estimado'">Estimado</span>
+        <div class="precio"
+             th:text="'$ ' + ${#numbers.formatDecimal(pedido.precioFinal != null ? pedido.precioFinal : pedido.precioEstimado, 1, 'POINT', 0, 'COMMA')}">$ 0</div>
+        <p class="nota" th:if="${pedido.precioFinal == null}">Valor aproximado. El presupuesto final se confirma después de ver el trabajo.</p>
+    </section>
+
+    <section class="tarjeta datos">
+        <h2 class="titulo">Detalle</h2>
+        <dl>
+            <dt>Medidas</dt><dd th:text="${pedido.medidas}">2 × 1,5 m</dd>
+            <dt th:if="${pedido.terminacion != null}">Terminación</dt><dd th:if="${pedido.terminacion != null}" th:text="${pedido.terminacion}">Pintura</dd>
+            <dt th:if="${pedido.zona != null}">Zona</dt><dd th:if="${pedido.zona != null}" th:text="${pedido.zona}">Zona</dd>
+            <dt th:if="${pedido.descripcion != null}">Descripción</dt><dd th:if="${pedido.descripcion != null}" th:text="${pedido.descripcion}">Texto</dd>
+        </dl>
+    </section>
+
+    <section class="tarjeta" th:unless="${#lists.isEmpty(pedido.fotoIds)}">
+        <h2 class="titulo">Tus fotos</h2>
+        <div class="fotos">
+            <img th:each="id : ${pedido.fotoIds}" alt="Foto del pedido" loading="lazy"
+                 th:src="@{/seguimiento/{c}/foto/{f}(c=${pedido.codigo},f=${id})}">
+        </div>
+    </section>
+</main>
+</body>
+</html>

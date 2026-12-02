@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Pedido enviado</title>
+</head>
+<body>
+<main class="contenedor">
+    <section class="tarjeta confirmacion">
+        <svg class="icono icono--grande icono--ok" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        <h1 class="titulo">¡Recibimos tu pedido!</h1>
+        <p class="texto-secundario">El herrero lo va a revisar y te contesta. <strong>Guardá este link:</strong> es la única forma de volver a ver tu pedido.</p>
+
+        <div class="campo">
+            <label for="link">Tu link de seguimiento</label>
+            <input type="text" id="link" readonly th:value="${link}">
+        </div>
+
+        <button type="button" class="boton boton--primario boton--bloque" id="btn-copiar">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span>Copiar link</span>
+        </button>
+        <a class="boton boton--bloque" target="_blank" rel="noopener" th:href="${whatsappUrl}">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"/></svg>
+            Enviármelo por WhatsApp
+        </a>
+        <a class="boton boton--bloque" th:href="@{/seguimiento/{c}(c=${pedido.codigo})}">Ver mi pedido</a>
+    </section>
+    <script th:src="@{/js/confirmacion.js}" defer></script>
+</main>
+</body>
+</html>

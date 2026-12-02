@@ -31,4 +31,9 @@ public class Terminacion {
     private BigDecimal valor;
 
     private boolean activa = true;
+
+    /** Una terminación "por m²" solo se puede cotizar en trabajos medidos en m²; el porcentaje sirve para todos. */
+    public boolean aplicaA(UnidadMedida unidad) {
+        return tipoPrecio == TipoPrecioTerminacion.PORCENTAJE || unidad == UnidadMedida.M2;
+    }
 }

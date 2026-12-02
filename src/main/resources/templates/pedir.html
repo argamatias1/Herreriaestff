@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Pedí tu presupuesto</title>
+</head>
+<body>
+<main class="contenedor">
+    <h1 class="titulo">Pedí tu presupuesto</h1>
+
+    <div class="alerta" role="alert" th:if="${avisoError}" th:text="${avisoError}"></div>
+    <form id="form-pedido" th:action="@{/pedir}" th:object="${pedidoForm}" method="post"
+          enctype="multipart/form-data" th:attr="data-estimado-url=@{/api/estimado}">
+
+        <div class="alerta" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <strong>Revisá estos datos:</strong>
+            <ul>
+                <li th:each="e : ${#fields.globalErrors()}" th:text="${e}"></li>
+            </ul>
+        </div>
+
+        <!-- 1. Tipo de trabajo -->
+        <h2 class="paso-titulo"><span class="paso-numero">1</span> ¿Qué necesitás?</h2>
+        <ul class="grilla" role="radiogroup">
+            <li th:each="p : ${productos}">
+                <label class="opcion">
+                    <input type="radio" th:field="*{productoId}" th:value="${p.id}" required>
+                    <span class="tarjeta tarjeta--producto">
+                        <span class="categoria" th:text="${p.categoria}">Categoría</span>
+                        <span class="titulo-opcion" th:text="${p.nombre}">Producto</span>
+                        <span class="chip-unidad" th:text="'Se cotiza ' + ${p.unidad}">por m²</span>
+                    </span>
+                </label>
+            </li>
+        </ul>
+        <p class="error" th:if="${#fields.hasErrors('productoId')}" th:errors="*{productoId}"></p>
+
+        <!-- 2. Medidas y terminación -->
+        <h2 class="paso-titulo"><span class="paso-numero">2</span> Medidas</h2>
+        <div class="fila">
+            <div class="campo" data-campo="ancho">
+                <label for="ancho">Ancho (m)</label>
+                <input type="number" th:field="*{ancho}" step="0.01" min="0.01" max="100" inputmode="decimal" placeholder="Ej. 2,5">
+                <span class="error" th:if="${#fields.hasErrors('ancho')}" th:errors="*{ancho}"></span>
+            </div>
+            <div class="campo" data-campo="alto">
+                <label for="alto">Alto (m)</label>
+                <input type="number" th:field="*{alto}" step="0.01" min="0.01" max="100" inputmode="decimal" placeholder="Ej. 1,8">
+                <span class="error" th:if="${#fields.hasErrors('alto')}" th:errors="*{alto}"></span>
+            </div>
+        </div>
+        <div class="campo" data-campo="cantidad">
+            <label for="cantidad">Cantidad</label>
+            <input type="number" th:field="*{cantidad}" step="1" min="1" max="999" inputmode="numeric">
+            <span class="error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+        </div>
+        <p class="nota" id="nota-minimo" hidden></p>
+
+        <div class="campo">
+            <label for="terminacionId">Terminación</label>
+            <select th:field="*{terminacionId}" th:attr="data-valor=${pedidoForm.terminacionId}">
+                <option value="">Sin terminación (a definir)</option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('terminacionId')}" th:errors="*{terminacionId}"></span>
+        </div>
+
+        <!-- Estimado en vivo -->
+        <section class="estimado tarjeta tarjeta--2" aria-live="polite">
+            <span class="estimado__etiqueta">Estimado</span>
+            <div class="precio" id="estimado-total">—</div>
+            <ul class="lineas" id="estimado-lineas"></ul>
+            <p class="nota" id="estimado-mensaje">Elegí un trabajo y cargá las medidas para ver el estimado.</p>
+            <p class="nota">Es un valor aproximado. El presupuesto final se confirma después de ver el trabajo.</p>
+        </section>
+
+        <!-- 3. Fotos y detalle -->
+        <h2 class="paso-titulo"><span class="paso-numero">3</span> Fotos y detalles</h2>
+        <div class="campo">
+            <label for="fotos">Fotos del lugar (opcional, hasta 3 de 2 MB)</label>
+            <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/webp" multiple>
+            <span class="error" id="error-fotos"></span>
+        </div>
+        <div class="campo">
+            <label for="descripcion">Contanos qué necesitás (opcional)</label>
+            <textarea th:field="*{descripcion}" maxlength="2000" placeholder="Ej. Es para una ventana de planta baja, con diseño simple"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+        </div>
+
+        <!-- 4. Datos de contacto -->
+        <h2 class="paso-titulo"><span class="paso-numero">4</span> Tus datos</h2>
+        <div class="campo">
+            <label for="clienteNombre">Nombre</label>
+            <input type="text" th:field="*{clienteNombre}" maxlength="120" autocomplete="name" required>
+            <span class="error" th:if="${#fields.hasErrors('clienteNombre')}" th:errors="*{clienteNombre}"></span>
+        </div>
+        <div class="campo">
+            <label for="clienteTelefono">Teléfono / WhatsApp</label>
+            <input type="tel" th:field="*{clienteTelefono}" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="Ej. 11 5555-0000" required>
+            <span class="error" th:if="${#fields.hasErrors('clienteTelefono')}" th:errors="*{clienteTelefono}"></span>
+        </div>
+        <div class="campo">
+            <label for="zona">Zona o barrio (opcional)</label>
+            <input type="text" th:field="*{zona}" maxlength="200" autocomplete="address-level2">
+            <span class="error" th:if="${#fields.hasErrors('zona')}" th:errors="*{zona}"></span>
+        </div>
+
+        <button type="submit" class="boton boton--primario boton--bloque">Enviar pedido</button>
+    </form>
+
+    <script th:inline="javascript">
+        window.PRODUCTOS = /*[[${productos}]]*/ [];
+    </script>
+    <script th:src="@{/js/pedido.js}" defer></script>
+</main>
+</body>
+</html>

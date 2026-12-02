@@ -17,7 +17,8 @@ INSERT INTO material (nombre, unidad_compra, contenido_unidad_compra, precio, fe
 INSERT INTO terminacion (nombre, tipo_precio, valor, activa) VALUES
  ('Antióxido',          'POR_M2',     2500.00, TRUE),
  ('Pintura sintética',  'POR_M2',     6000.00, TRUE),
- ('Galvanizado',        'PORCENTAJE', 25.00,   TRUE);
+ ('Galvanizado',        'PORCENTAJE', 25.00,   TRUE),
+ ('Pintura epoxi',      'PORCENTAJE', 18.00,   TRUE);
 
 INSERT INTO producto (nombre, categoria, descripcion, activo, orden, modo_calculo, unidad_medida, precio_unitario, mano_obra_unitaria, medida_minima, cargo_fijo) VALUES
  ('Portón corredizo', 'Portones', 'Portón corredizo con riel y ruedas, a medida.', TRUE, 1, 'SIMPLE', 'M2', 185000.00, NULL, 4, 120000.00),

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>No encontramos la página</title>
+</head>
+<body>
+<main class="contenedor">
+    <section class="tarjeta vacio">
+        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <h1 class="titulo">No encontramos lo que buscás</h1>
+        <p class="texto-secundario">Revisá que el link esté completo o volvé al inicio.</p>
+        <a class="boton boton--primario" th:href="@{/}">Ir al inicio</a>
+    </section>
+</main>
+</body>
+</html>

@@ -18,6 +18,7 @@ spring:
 server:
   port: ${PORT:8080}        # Render define PORT
   shutdown: graceful
+  forward-headers-strategy: framework   # detrás del proxy de Render, respeta https y el host real
 
 management:
   endpoints:

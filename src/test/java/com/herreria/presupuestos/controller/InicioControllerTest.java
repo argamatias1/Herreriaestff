@@ -40,7 +40,7 @@ class InicioControllerTest {
         var reja = productoRepository.findAll().stream()
                 .filter(p -> p.getNombre().equals("Reja de ventana")).findFirst().orElseThrow();
         assertThat(reja.getMateriales()).hasSize(2);
-        assertThat(reja.getTerminaciones()).hasSize(3);
+        assertThat(reja.getTerminaciones()).hasSize(4);
     }
 
     @Test
