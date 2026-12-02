@@ -19,7 +19,7 @@ Proyecto de portafolio hecho con **Java 21 + Spring Boot 3**, pensado para el ce
 
 ## Capturas
 
-> Las imágenes van en [`docs/capturas/`](docs/capturas/LEEME.md) (ahí está la lista de qué capturar y con qué nombre).
+> Capturas con datos de demostración. Se regeneran con un script: ver [`docs/capturas/`](docs/capturas/LEEME.md). El PDF de ejemplo está en [`presupuesto-demo.pdf`](docs/capturas/presupuesto-demo.pdf).
 
 | Inicio | Estimado en vivo | Chat |
 |---|---|---|
