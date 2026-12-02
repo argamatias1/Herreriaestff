@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Pedí tu presupuesto</title>
+</head>
+<body>
+<main class="contenedor">
+    <section class="hero">
+        <h1 class="titulo">Presupuesto de herrería<br><span class="acento">al instante</span></h1>
+        <p class="texto-secundario">Elegí el trabajo, cargá las medidas y mirá cuánto sale. Después charlás directo con el herrero.</p>
+    </section>
+
+    <section th:if="${#lists.isEmpty(productos)}" class="tarjeta vacio">
+        <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h2 class="titulo">Estamos preparando el catálogo</h2>
+        <p class="texto-secundario">Volvé en unos días y vas a poder pedir tu presupuesto desde acá.</p>
+    </section>
+
+    <section th:unless="${#lists.isEmpty(productos)}" aria-labelledby="h-trabajos">
+        <h2 id="h-trabajos" class="titulo seccion-titulo">¿Qué necesitás?</h2>
+        <ul class="grilla">
+            <li th:each="p : ${productos}" class="tarjeta tarjeta--producto">
+                <span class="categoria" th:text="${p.categoria}">Categoría</span>
+                <h3 class="titulo" th:text="${p.nombre}">Producto</h3>
+                <p class="texto-secundario" th:text="${p.descripcion}">Descripción</p>
+                <span class="chip-unidad" th:text="'Se cotiza ' + ${p.unidad}">por m²</span>
+            </li>
+        </ul>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--/* Layout base. Cada página lo usa así:
+       <html th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}"> */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(titulo, contenido)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#16181B">
+    <title th:replace="${titulo}">Herrería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/herreria.css}">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="marca" th:href="@{/}">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 1-8 8H5v-4l8-8 1-3z"/><path d="M4 21h7"/></svg>
+            <span class="titulo" th:text="${herreria != null} ? ${herreria.nombre} : 'Herrería'">Herrería</span>
+        </a>
+    </div>
+</header>
+
+<main class="contenedor" th:replace="${contenido}">
+    <p>Contenido</p>
+</main>
+
+<footer class="pie">
+    <p th:if="${herreria != null and herreria.zonaTrabajo != null}"
+       th:text="'Trabajamos en ' + ${herreria.zonaTrabajo}">Zona</p>
+</footer>
+</body>
+</html>

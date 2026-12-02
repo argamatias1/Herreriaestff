@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: herreria-presupuestos
+  profiles:
+    default: dev            # sin configurar nada, corre en modo dev (H2 en memoria)
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate    # el esquema lo manejan SOLO las migraciones Flyway
+  flyway:
+    placeholders:
+      tipo_binario: BYTEA   # columnas de imágenes (PostgreSQL)
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 8MB
+
+server:
+  port: ${PORT:8080}        # Render define PORT
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

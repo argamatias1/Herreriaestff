@@ -1,0 +1,12 @@
+# Perfil dev: no hace falta instalar nada. Base H2 en memoria con datos de ejemplo.
+spring:
+  datasource:
+    url: jdbc:h2:mem:herreria;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev   # db/dev = datos de ejemplo
+    placeholders:
+      tipo_binario: VARBINARY(3000000)                    # H2 limita BYTEA a 1 MB por defecto
+  thymeleaf:
+    cache: false

@@ -1,0 +1,214 @@
+/* =========================================================
+   Herrería - hoja de estilos única
+   Mobile-first. Los colores están definidos como variables.
+   ========================================================= */
+:root {
+    --fondo: #16181B;
+    --tarjeta: #1F2226;
+    --tarjeta-2: #23262A;
+    --borde: #33373D;
+    --texto: #F2F2F0;
+    --texto-2: #A3A7AD;
+    --acento: #FF7A2E;
+    --acento-texto: #16181B;
+
+    --nuevo-fg: #FFA066;        --nuevo-bg: #3A2210;
+    --por-visitar-fg: #7CC0FF;  --por-visitar-bg: #12283D;
+    --presupuestado-fg: #F5C542;--presupuestado-bg: #3A2E0A;
+    --aceptado-fg: #6FDB9E;     --aceptado-bg: #13301F;
+    --terminado-fg: #A3A7AD;    --terminado-bg: #2A2D32;
+    --rechazado-fg: #FF8A8A;    --rechazado-bg: #3A1414;
+
+    --radio: 12px;
+    --radio-grande: 16px;
+    --ancho-cliente: 480px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: var(--acento); }
+
+/* ---------- Tipografía ---------- */
+.titulo, h1, h2, h3 {
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    line-height: 1.05;
+    margin: 0 0 .5rem;
+}
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 .75rem; }
+
+.acento { color: var(--acento); }
+.texto-secundario { color: var(--texto-2); }
+.precio {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+/* ---------- Estructura ---------- */
+.contenedor {
+    width: 100%;
+    max-width: var(--ancho-cliente);
+    margin: 0 auto;
+    padding: 1rem 1rem 2rem;
+    flex: 1;
+}
+.contenedor--panel { max-width: 960px; }   /* panel del herrero: usa más ancho en pantallas grandes */
+
+.topbar {
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.topbar__inner {
+    max-width: var(--ancho-cliente);
+    margin: 0 auto;
+    padding: .75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--texto);
+    text-decoration: none;
+    min-height: 44px;
+}
+.marca .titulo { font-size: 1.5rem; margin: 0; }
+.marca .icono { color: var(--acento); }
+
+.pie {
+    text-align: center;
+    color: var(--texto-2);
+    font-size: .85rem;
+    padding: 1rem;
+}
+
+/* ---------- Íconos (SVG de línea) ---------- */
+.icono {
+    width: 24px; height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+.icono--grande { width: 40px; height: 40px; color: var(--acento); margin-bottom: .5rem; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-grande);
+    padding: 1rem;
+}
+.tarjeta--2 { background: var(--tarjeta-2); }
+.vacio { text-align: center; padding: 2rem 1rem; }
+
+.hero { padding: 1rem 0 1.25rem; }
+.seccion-titulo { margin-bottom: .75rem; }
+
+.grilla {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .75rem;
+    grid-template-columns: 1fr 1fr;
+}
+.tarjeta--producto { display: flex; flex-direction: column; gap: .25rem; }
+.tarjeta--producto h3 { margin: 0; }
+.tarjeta--producto p { font-size: .85rem; margin: 0; flex: 1; }
+.categoria {
+    color: var(--acento);
+    font-size: .7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+.chip-unidad { font-size: .75rem; color: var(--texto-2); margin-top: .5rem; }
+
+/* ---------- Botones (mínimo 44 px de alto) ---------- */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: var(--radio);
+    border: 1px solid var(--borde);
+    background: var(--tarjeta-2);
+    color: var(--texto);
+    font: 600 1rem 'Inter', sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton--primario { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+.boton--bloque { display: flex; width: 100%; }
+.boton:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* ---------- Formularios ---------- */
+.campo { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+.campo label { font-size: .85rem; color: var(--texto-2); font-weight: 500; }
+input[type=text], input[type=number], input[type=tel], input[type=password],
+select, textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .8rem;
+    background: var(--fondo);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    font: 400 1rem 'Inter', sans-serif;
+}
+textarea { min-height: 96px; resize: vertical; }
+.error { color: var(--rechazado-fg); font-size: .85rem; }
+
+/* ---------- Estados de pedido ---------- */
+.estado {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.estado-nuevo         { color: var(--nuevo-fg);         background: var(--nuevo-bg); }
+.estado-por-visitar   { color: var(--por-visitar-fg);   background: var(--por-visitar-bg); }
+.estado-presupuestado { color: var(--presupuestado-fg); background: var(--presupuestado-bg); }
+.estado-aceptado      { color: var(--aceptado-fg);      background: var(--aceptado-bg); }
+.estado-terminado     { color: var(--terminado-fg);     background: var(--terminado-bg); }
+.estado-rechazado     { color: var(--rechazado-fg);     background: var(--rechazado-bg); }
+
+@media (min-width: 640px) {
+    h1 { font-size: 2.8rem; }
+}

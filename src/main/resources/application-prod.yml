@@ -1,0 +1,12 @@
+# Perfil prod: todo viene de variables de entorno. Nada sensible va escrito acá.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5     # servidor chico (512 MB) y plan gratuito de Neon
+  flyway:
+    locations: classpath:db/migration                     # sin datos de ejemplo: arranca vacía
+  thymeleaf:
+    cache: true
