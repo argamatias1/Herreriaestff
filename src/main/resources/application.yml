@@ -18,7 +18,7 @@ spring:
 server:
   port: ${PORT:8080}        # Render define PORT
   shutdown: graceful
-  forward-headers-strategy: framework   # detrás del proxy de Render, respeta https y el host real
+  forward-headers-strategy: native      # válvula de Tomcat: https y host reales detrás del proxy, y la IP del visitante tomada de la derecha (no falsificable)
 
 management:
   endpoints:
@@ -27,6 +27,12 @@ management:
         include: health
 
 herreria:
+  seguridad:
+    login:                    # límite de intentos fallidos del login (ver LoginProperties)
+      max-intentos-por-ip: 5
+      max-intentos-globales: 30
+      ventana-minutos: 15
+      bloqueo-minutos: 15
   admin:                      # acceso del herrero: SIEMPRE por variables de entorno
     usuario: ${ADMIN_USER:}
     password: ${ADMIN_PASSWORD:}

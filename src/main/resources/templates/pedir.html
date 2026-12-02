@@ -109,6 +109,12 @@
             <span class="error" th:if="${#fields.hasErrors('zona')}" th:errors="*{zona}"></span>
         </div>
 
+        <!--/* Honeypot: invisible y fuera del orden de tabulación. Una persona nunca lo completa. */-->
+        <div class="trampa" aria-hidden="true">
+            <label for="sitioWeb">Dejá este campo vacío</label>
+            <input type="text" id="sitioWeb" name="sitioWeb" tabindex="-1" autocomplete="off" value="">
+        </div>
+
         <button type="submit" class="boton boton--primario boton--bloque">Enviar pedido</button>
     </form>
 

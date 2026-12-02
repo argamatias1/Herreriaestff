@@ -155,6 +155,9 @@ Render pasa el puerto en `PORT` y la app lo lee. Cada `git push` vuelve a desple
 
 - Solo el herrero inicia sesión; todo lo de `/panel/**` exige su rol. Contraseña con BCrypt, sesión con cookie `Secure` + `HttpOnly`, CSRF activado.
 - El cliente accede a su pedido, fotos, chat y PDF **solo con el código secreto** (UUID aleatorio) de su link; las páginas con código no se indexan y no se guardan en caché.
+- **Límite de intentos en el login**: 5 fallos desde una misma IP en 15 minutos bloquean esa IP por 15 minutos (y 30 fallos entre todas las IPs bloquean el login general, para frenar ataques repartidos). Mientras dura el bloqueo ni una contraseña correcta entra. El control está dentro de la autenticación, no en un filtro por URL, así que no se esquiva cambiando la ruta. Los valores se pueden cambiar en `application.yml` (`herreria.seguridad.login.*`).
+- **IP real del visitante**: detrás de Render se toma de `X-Forwarded-For` con la válvula nativa de Tomcat (`forward-headers-strategy: native`), que usa la entrada más a la derecha no confiable. Lo que un atacante escriba a la izquierda del header no sirve para cambiar su IP.
+- **Honeypot** en el formulario de pedido: un campo oculto (fuera de pantalla, fuera del orden de tabulación) que solo completa un bot. Si llega con algo, no se crea el pedido ni se guarda lo que escribió.
 - Validación de entrada con Bean Validation y mensajes en español. Las fotos se validan por **firma del archivo** (no por la extensión) y por tamaño.
 - Los mensajes del chat se muestran como texto, nunca como HTML.
 - El contenedor corre como usuario **no-root** y el endpoint público `/actuator/health` solo dice `UP`/`DOWN`.
@@ -163,10 +166,12 @@ Render pasa el puerto en `PORT` y la app lo lee. Cada `git push` vuelve a desple
 
 - Una sola instancia: el chat usa un *broker* en memoria. Para escalar a varias instancias habría que pasar a un broker externo.
 - Un único usuario herrero, definido por variables de entorno (cambiar la contraseña requiere reiniciar).
-- El login no tiene límite de intentos y el formulario público de pedidos no tiene protección anti-spam (captcha). Con una contraseña larga alcanza para un portafolio; para uso real conviene sumarlos.
+- Los bloqueos del login viven en memoria: se reinician al reiniciar el servicio (en Render gratuito, cada vez que "despierta"). Con una contraseña larga alcanza.
+- Si Render pone más proxies de los habituales delante de la app, la "IP del visitante" podría ser la de un proxy y no la de la persona; en ese caso hay que ajustar `server.tomcat.remoteip.internal-proxies`. El límite global de 30 intentos protege igual.
+- El honeypot frena a los bots simples que rellenan todos los campos, no a un atacante dedicado ni a spam hecho a mano. Si hiciera falta algo más fuerte, el siguiente paso es un captcha o un límite de pedidos por IP.
 - El PDF se genera al descargarlo: el logo, las condiciones de pago y los días de validez salen de la configuración *actual* del negocio (el cliente, el trabajo y el precio salen de lo guardado en el pedido).
 - El logo del PDF solo admite JPG o PNG.
 
 ## Tests
 
-`mvn test` ejecuta unos **180 tests**: unitarios de la calculadora, reglas de seguridad del chat, integración con MockMvc y pruebas de punta a punta con un cliente WebSocket real. El flujo completo también se probó en un navegador contra PostgreSQL 16 y dentro del contenedor Docker con límite de 512 MB.
+`mvn test` ejecuta más de **200 tests**: unitarios de la calculadora, reglas de seguridad del chat, integración con MockMvc y pruebas de punta a punta con un cliente WebSocket real. El flujo completo también se probó en un navegador contra PostgreSQL 16 y dentro del contenedor Docker con límite de 512 MB.

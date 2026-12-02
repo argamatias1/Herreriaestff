@@ -42,4 +42,10 @@ public class PedidoForm {
     private String descripcion;
 
     private List<MultipartFile> fotos = new ArrayList<>();
+
+    /**
+     * Honeypot (trampa para bots): este campo está escondido para las personas, así que solo lo completa un
+     * programa que rellena todos los campos del formulario. Si llega con algo, el pedido se descarta.
+     */
+    private String sitioWeb;
 }

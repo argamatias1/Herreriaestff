@@ -9,6 +9,8 @@
     <section class="tarjeta">
         <h1 class="titulo">Ingreso del herrero</h1>
         <div class="alerta" role="alert" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+        <div class="alerta" role="alert" th:if="${minutosBloqueo != null}"
+             th:text="'Demasiados intentos fallidos. Por seguridad, esperá ' + ${minutosBloqueo} + (${minutosBloqueo == 1} ? ' minuto' : ' minutos') + ' y probá de nuevo.'">Bloqueado</div>
         <form th:action="@{/panel/login}" method="post">
             <div class="campo">
                 <label for="username">Usuario</label>
