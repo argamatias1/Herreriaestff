@@ -10,3 +10,8 @@ spring:
       tipo_binario: VARBINARY(3000000)                    # H2 limita BYTEA a 1 MB por defecto
   thymeleaf:
     cache: false
+
+herreria:
+  admin:                      # solo para desarrollo local; en prod se exigen las variables de entorno
+    usuario: herrero
+    password: herrero1234

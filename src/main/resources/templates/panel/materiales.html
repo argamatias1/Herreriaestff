@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Mis materiales</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <div class="barra-titulo">
+        <h1 class="titulo">Mis materiales</h1>
+        <a class="boton boton--primario" th:href="@{/panel/materiales/nuevo}">+ Nuevo</a>
+    </div>
+    <p class="nota">Los precios con fondo amarillo no se actualizan hace más de 30 días. Revisalos antes de presupuestar.</p>
+
+    <div class="tabla-scroll" th:unless="${#lists.isEmpty(materiales)}">
+        <table class="tabla">
+            <thead>
+            <tr><th>Material</th><th>Se compra por</th><th class="num">Precio</th><th>Actualizado</th><th></th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="m : ${materiales}" th:classappend="${m.desactualizado} ? 'fila-aviso'">
+                <td><a th:href="@{/panel/materiales/{id}(id=${m.id})}" th:text="${m.nombre}">Caño 20x20</a></td>
+                <td th:text="${m.unidadCompra.etiqueta} + (${m.contenidoUnidadCompra.compareTo(T(java.math.BigDecimal).ONE) != 0} ? ' de ' + ${@fmt.numero(m.contenidoUnidadCompra)} + ' ' + ${m.unidadCompra.unidadDeUso} : '')">barra de 6 m</td>
+                <td class="num" th:text="${@fmt.peso(m.precio)}">$ 9.500</td>
+                <td>
+                    <span th:text="${#temporals.format(m.fechaActualizacion, 'dd/MM/yyyy')}">01/01/2026</span>
+                    <span class="chip-aviso" th:if="${m.desactualizado}" th:text="'hace ' + ${m.diasDesdeActualizacion} + ' días'">hace 40 días</span>
+                </td>
+                <td class="acciones">
+                    <form th:if="${m.desactualizado}" th:action="@{/panel/materiales/{id}/confirmar-precio(id=${m.id})}" method="post">
+                        <button type="submit" class="boton boton--chico" title="El precio sigue vigente">Sigue igual</button>
+                    </form>
+                    <form th:action="@{/panel/materiales/{id}/eliminar(id=${m.id})}" method="post"
+                          onsubmit="return confirm('¿Eliminar este material?')">
+                        <button type="submit" class="boton boton--chico boton--peligro">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="texto-secundario" th:if="${#lists.isEmpty(materiales)}">Todavía no cargaste materiales.</p>
+
+    <p class="continuar" th:if="${pasosSetup != null and pasosSetup[1].completo}">
+        <a class="boton boton--primario boton--bloque" th:href="@{/panel}">Continuar al siguiente paso →</a>
+    </p>
+    <p><a th:href="@{/panel/precios}">Subir precios en forma masiva →</a></p>
+</main>
+</body>
+</html>

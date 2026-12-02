@@ -44,4 +44,17 @@ public class Material {
     public BigDecimal getPrecioPorUnidadDeUso() {
         return precio.divide(contenidoUnidadCompra, 4, java.math.RoundingMode.HALF_UP);
     }
+
+    public static final int DIAS_PARA_CONSIDERAR_DESACTUALIZADO = 30;
+
+    /** True si el precio no se actualiza hace más de 30 días (se marca en amarillo en el panel). */
+    public boolean isDesactualizado() {
+        return fechaActualizacion != null
+                && fechaActualizacion.isBefore(LocalDateTime.now().minusDays(DIAS_PARA_CONSIDERAR_DESACTUALIZADO));
+    }
+
+    public long getDiasDesdeActualizacion() {
+        return fechaActualizacion == null ? 0
+                : java.time.temporal.ChronoUnit.DAYS.between(fechaActualizacion, LocalDateTime.now());
+    }
 }

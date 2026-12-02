@@ -1,6 +1,5 @@
 package com.herreria.presupuestos.controller;
 
-import com.herreria.presupuestos.dto.ErrorCampo;
 import com.herreria.presupuestos.dto.PedidoForm;
 import com.herreria.presupuestos.model.Pedido;
 import com.herreria.presupuestos.service.CatalogoService;
@@ -13,15 +12,10 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Set;
-
 /** Formulario público para pedir un presupuesto. */
 @Controller
 @RequiredArgsConstructor
 public class PedidoController {
-
-    /** Campos del formulario a los que se les puede asociar un error. El resto va como error general. */
-    private static final Set<String> CAMPOS = Set.of("productoId", "terminacionId", "ancho", "alto", "cantidad");
 
     private final CatalogoService catalogoService;
     private final PedidoService pedidoService;
@@ -46,13 +40,7 @@ public class PedidoController {
                 Pedido pedido = pedidoService.crear(form);
                 return "redirect:/pedido/enviado/" + pedido.getCodigoSeguimiento();   // PRG: evita reenvíos al recargar
             } catch (ValidacionException e) {
-                for (ErrorCampo error : e.getErrores()) {
-                    if (error.campo() != null && CAMPOS.contains(error.campo())) {
-                        result.rejectValue(error.campo(), "invalido", error.mensaje());
-                    } else {
-                        result.reject("invalido", error.mensaje());
-                    }
-                }
+                ErroresForm.aplicar(result, e);
             }
         }
         model.addAttribute("productos", catalogoService.productosActivos());

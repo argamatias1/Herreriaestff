@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Pedido</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <p><a th:href="@{/panel/pedidos}">← Volver a pedidos</a></p>
+
+    <div class="encabezado-pedido">
+        <h1 class="titulo" th:text="${pedido.productoNombre}">Producto</h1>
+        <span class="estado" th:classappend="'estado-' + ${pedido.estado.cssClass}" th:text="${pedido.estado.etiqueta}">Nuevo</span>
+    </div>
+    <p class="texto-secundario" th:text="'Recibido el ' + ${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}">Fecha</p>
+
+    <div class="dos-columnas">
+        <div>
+            <section class="tarjeta datos">
+                <h2 class="titulo">Cliente</h2>
+                <dl>
+                    <dt>Nombre</dt><dd th:text="${pedido.clienteNombre}">Juan</dd>
+                    <dt>Teléfono</dt><dd th:text="${pedido.clienteTelefono}">11 5555</dd>
+                    <dt th:if="${pedido.zona != null}">Zona</dt><dd th:if="${pedido.zona != null}" th:text="${pedido.zona}">Zona</dd>
+                </dl>
+                <a class="boton boton--bloque" target="_blank" rel="noopener"
+                   th:href="'https://wa.me/' + ${pedido.telefonoWhatsapp} + '?text=' + ${#uris.escapeQueryParam('Hola ' + pedido.clienteNombre + ', te escribo por tu pedido de ' + pedido.productoNombre)}">
+                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"/></svg>
+                    Escribir por WhatsApp
+                </a>
+            </section>
+
+            <section class="tarjeta datos">
+                <h2 class="titulo">Trabajo pedido</h2>
+                <dl>
+                    <dt>Medidas</dt><dd th:text="${pedido.medidas}">2 × 1,5 m</dd>
+                    <dt th:if="${pedido.terminacion != null}">Terminación</dt><dd th:if="${pedido.terminacion != null}" th:text="${pedido.terminacion}">Pintura</dd>
+                    <dt th:if="${pedido.descripcion != null}">Descripción</dt><dd th:if="${pedido.descripcion != null}" th:text="${pedido.descripcion}">Texto</dd>
+                </dl>
+            </section>
+
+            <section class="tarjeta" th:unless="${#lists.isEmpty(pedido.fotoIds)}">
+                <h2 class="titulo">Fotos del cliente</h2>
+                <div class="fotos">
+                    <a th:each="fid : ${pedido.fotoIds}" th:href="@{/panel/pedidos/{id}/foto/{f}(id=${pedido.id},f=${fid})}" target="_blank">
+                        <img th:src="@{/panel/pedidos/{id}/foto/{f}(id=${pedido.id},f=${fid})}" alt="Foto del pedido" loading="lazy">
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <div>
+            <section class="tarjeta">
+                <h2 class="titulo">Estado</h2>
+                <form th:action="@{/panel/pedidos/{id}/estado(id=${pedido.id})}" method="post">
+                    <div class="campo">
+                        <label for="estado">Cambiar estado</label>
+                        <select id="estado" name="estado">
+                            <option th:each="e : ${estados}" th:value="${e}" th:text="${e.etiqueta}" th:selected="${e == pedido.estado}">Nuevo</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="boton boton--primario boton--bloque">Guardar estado</button>
+                </form>
+            </section>
+
+            <section class="tarjeta tarjeta--2 estimado">
+                <span class="estimado__etiqueta">Estimado al cliente</span>
+                <div class="precio" th:text="${@fmt.peso(pedido.precioEstimado)}">$ 0</div>
+                <form th:action="@{/panel/pedidos/{id}/precio(id=${pedido.id})}" method="post" class="form-precio">
+                    <div class="campo">
+                        <label for="precioFinal">Precio final (lo que le vas a presupuestar)</label>
+                        <input type="number" id="precioFinal" name="precioFinal" min="1" step="0.01" inputmode="decimal"
+                               th:value="${pedido.precioFinal != null ? pedido.precioFinal : pedido.precioEstimado}" required>
+                    </div>
+                    <button type="submit" class="boton boton--bloque">Guardar precio final</button>
+                </form>
+                <p class="nota" th:if="${pedido.precioFinal != null}" th:text="'Precio final actual: ' + ${@fmt.peso(pedido.precioFinal)}">Final</p>
+            </section>
+
+            <section class="tarjeta datos" th:if="${pedido.desglose != null}">
+                <h2 class="titulo">Cómo se calculó</h2>
+                <p class="nota">Copia de los precios al momento del pedido. Un aumento posterior no la cambia.</p>
+                <dl>
+                    <dt>Medida cobrada</dt>
+                    <dd th:text="${@fmt.numero(pedido.desglose.medidaCobrada)} + (${pedido.desglose.aplicoMedidaMinima} ? ' (mínima)' : '')">6</dd>
+                    <dt th:if="${pedido.desglose.precioBase.signum() > 0}">Trabajo</dt><dd th:if="${pedido.desglose.precioBase.signum() > 0}" th:text="${@fmt.peso(pedido.desglose.precioBase)}">$</dd>
+                    <dt th:if="${pedido.desglose.materiales.signum() > 0}">Materiales</dt><dd th:if="${pedido.desglose.materiales.signum() > 0}" th:text="${@fmt.peso(pedido.desglose.materiales)}">$</dd>
+                    <dt th:if="${pedido.desglose.manoObra.signum() > 0}">Mano de obra</dt><dd th:if="${pedido.desglose.manoObra.signum() > 0}" th:text="${@fmt.peso(pedido.desglose.manoObra)}">$</dd>
+                    <dt th:if="${pedido.desglose.terminacion.signum() > 0}">Terminación</dt><dd th:if="${pedido.desglose.terminacion.signum() > 0}" th:text="${@fmt.peso(pedido.desglose.terminacion)}">$</dd>
+                    <dt th:if="${pedido.desglose.cargoFijo.signum() > 0}">Cargo fijo</dt><dd th:if="${pedido.desglose.cargoFijo.signum() > 0}" th:text="${@fmt.peso(pedido.desglose.cargoFijo)}">$</dd>
+                    <dt>Costo total</dt><dd><strong th:text="${@fmt.peso(pedido.desglose.subtotal)}">$</strong></dd>
+                    <dt th:text="'Margen (' + ${@fmt.numero(pedido.desglose.margenPct)} + ' %)'">Margen</dt><dd th:text="${@fmt.peso(pedido.desglose.margen)}">$</dd>
+                    <dt>Total estimado</dt><dd><strong th:text="${@fmt.peso(pedido.desglose.total)}">$</strong></dd>
+                </dl>
+            </section>
+
+            <section class="tarjeta datos">
+                <h2 class="titulo">Link del cliente</h2>
+                <p class="nota">Es el link de seguimiento que recibió el cliente.</p>
+                <a th:href="@{/seguimiento/{c}(c=${pedido.codigo})}" target="_blank" class="boton boton--bloque">Ver como cliente</a>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>

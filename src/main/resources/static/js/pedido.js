@@ -7,6 +7,8 @@
 
     const productos = window.PRODUCTOS || [];
     const urlEstimado = form.dataset.estimadoUrl;
+    const urlFotos = form.dataset.fotosUrl;
+    const galeria = document.getElementById('galeria');
     const MAX_FOTOS = 3;
     const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -72,7 +74,21 @@
         } else {
             el.notaMinimo.hidden = true;
         }
+        mostrarGaleria(p);
         pedirEstimado();
+    }
+
+    // Fotos de trabajos hechos del producto elegido
+    function mostrarGaleria(p) {
+        const ids = p ? p.fotoIds || [] : [];
+        galeria.hidden = ids.length === 0;
+        galeria.querySelector('.galeria__fotos').replaceChildren(...ids.map((id) => {
+            const img = document.createElement('img');
+            img.src = urlFotos + id;
+            img.alt = `Trabajo realizado: ${p.nombre}`;
+            img.loading = 'lazy';
+            return img;
+        }));
     }
 
     // ---- Estimado en vivo (con espera de 250 ms para no llamar en cada tecla)

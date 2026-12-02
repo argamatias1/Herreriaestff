@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Confirmar aumento</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <h1 class="titulo" th:text="'Confirmar aumento de ' + ${#numbers.formatDecimal(aumentoForm.porcentaje, 1, 'POINT', 1, 'COMMA')} + ' %'">Confirmar</h1>
+
+    <div th:if="${#lists.isEmpty(cambios)}">
+        <p class="texto-secundario">No hay precios para actualizar con lo que elegiste.</p>
+        <a class="boton" th:href="@{/panel/precios}">Volver</a>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(cambios)}">
+        <p>Se van a actualizar <strong th:text="${#lists.size(cambios)}">0</strong> precios. Revisalos antes de aplicar:</p>
+        <div class="tabla-scroll">
+            <table class="tabla">
+                <thead><tr><th>Concepto</th><th class="num">Antes</th><th class="num">Después</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${cambios}">
+                    <td th:text="${c.nombre}">Caño</td>
+                    <td class="num" th:text="${@fmt.peso(c.anterior)}">$ 9.500</td>
+                    <td class="num"><strong th:text="${@fmt.peso(c.nuevo)}">$ 10.450</strong></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <form th:action="@{/panel/precios/aplicar}" method="post" class="confirmar">
+            <input type="hidden" name="porcentaje" th:value="${aumentoForm.porcentaje}">
+            <input type="hidden" name="materialIds" th:each="id : ${aumentoForm.materialIds}" th:value="${id}">
+            <input type="hidden" name="incluirTerminaciones" th:value="${aumentoForm.incluirTerminaciones}">
+            <input type="hidden" name="incluirProductos" th:value="${aumentoForm.incluirProductos}">
+            <button type="submit" class="boton boton--primario boton--bloque">Confirmar y aplicar</button>
+            <a class="boton boton--bloque" th:href="@{/panel/precios}">Cancelar</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

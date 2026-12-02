@@ -7,6 +7,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16181B">
+    <meta name="robots" th:if="${esPanel}" content="noindex, nofollow">
     <title th:replace="${titulo}">Herrería</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,20 +16,56 @@
 </head>
 <body>
 <header class="topbar">
-    <div class="topbar__inner">
-        <a class="marca" th:href="@{/}">
-            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 1-8 8H5v-4l8-8 1-3z"/><path d="M4 21h7"/></svg>
+    <div class="topbar__inner" th:classappend="${esPanel} ? 'topbar__inner--panel'">
+        <a class="marca" th:href="${esPanel} ? @{/panel} : @{/}">
+            <img th:if="${herreria != null and herreria.tieneLogo}" class="marca__logo" th:src="@{/logo}" alt="">
+            <svg th:unless="${herreria != null and herreria.tieneLogo}" class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 1-8 8H5v-4l8-8 1-3z"/><path d="M4 21h7"/></svg>
             <span class="titulo" th:text="${herreria != null} ? ${herreria.nombre} : 'Herrería'">Herrería</span>
         </a>
+        <form th:if="${esPanel}" th:action="@{/panel/logout}" method="post" class="topbar__salir">
+            <button type="submit" class="boton boton--chico">Salir</button>
+        </form>
     </div>
+    <nav th:if="${esPanel}" class="panel-nav" aria-label="Secciones del panel">
+        <a th:href="@{/panel/pedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">Pedidos</a>
+        <a th:href="@{/panel/productos}" th:classappend="${seccion == 'productos'} ? 'activo'">Productos</a>
+        <a th:href="@{/panel/materiales}" th:classappend="${seccion == 'materiales'} ? 'activo'">Materiales</a>
+        <a th:href="@{/panel/terminaciones}" th:classappend="${seccion == 'terminaciones'} ? 'activo'">Terminaciones</a>
+        <a th:href="@{/panel/precios}" th:classappend="${seccion == 'precios'} ? 'activo'">Precios</a>
+        <a th:href="@{/panel/negocio}" th:classappend="${seccion == 'negocio'} ? 'activo'">Mi herrería</a>
+    </nav>
 </header>
+
+<!--/* Primer ingreso guiado: barra de pasos mientras falte configurar algo */-->
+<div th:if="${pasosSetup != null}" class="contenedor contenedor--panel contenedor--aviso">
+    <section class="setup tarjeta" aria-label="Configuración inicial">
+        <p class="setup__titulo">
+            <strong>Primer ingreso:</strong>
+            <span th:text="'paso ' + ${pasoActual.numero} + ' de 4 · ' + ${pasoActual.titulo}">paso 1 de 4</span>
+        </p>
+        <ol class="setup__pasos">
+            <li th:each="p : ${pasosSetup}" th:classappend="${p.completo} ? 'hecho' : (${p.numero == pasoActual.numero} ? 'actual')">
+                <a th:href="@{${p.url}}">
+                    <span class="setup__num" th:text="${p.completo} ? '✓' : ${p.numero}">1</span>
+                    <span th:text="${p.titulo}">Paso</span>
+                </a>
+            </li>
+        </ol>
+        <p class="nota" th:text="${pasoActual.descripcion}">Descripción</p>
+    </section>
+</div>
+
+<div th:if="${ok != null or aviso != null}" class="contenedor contenedor--aviso" th:classappend="${esPanel} ? 'contenedor--panel'">
+    <div class="mensaje mensaje--ok" role="status" th:if="${ok}" th:text="${ok}"></div>
+    <div class="alerta" role="alert" th:if="${aviso}" th:text="${aviso}"></div>
+</div>
 
 <main class="contenedor" th:replace="${contenido}">
     <p>Contenido</p>
 </main>
 
 <footer class="pie">
-    <p th:if="${herreria != null and herreria.zonaTrabajo != null}"
+    <p th:if="${herreria != null and herreria.zonaTrabajo != null and esPanel == null}"
        th:text="'Trabajamos en ' + ${herreria.zonaTrabajo}">Zona</p>
 </footer>
 </body>

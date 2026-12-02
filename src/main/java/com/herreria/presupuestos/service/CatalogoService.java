@@ -1,6 +1,7 @@
 package com.herreria.presupuestos.service;
 
 import com.herreria.presupuestos.dto.ProductoCatalogoDto;
+import com.herreria.presupuestos.repository.ProductoFotoRepository;
 import com.herreria.presupuestos.repository.ProductoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,10 +16,11 @@ import java.util.List;
 public class CatalogoService {
 
     private final ProductoRepository productoRepository;
+    private final ProductoFotoRepository fotoRepository;
 
     public List<ProductoCatalogoDto> productosActivos() {
         return productoRepository.findByActivoTrueOrderByOrdenAscNombreAsc().stream()
-                .map(ProductoCatalogoDto::desde)
+                .map(p -> ProductoCatalogoDto.desde(p, fotoRepository.idsPorProducto(p.getId())))
                 .toList();
     }
 }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Mis productos</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <div class="barra-titulo">
+        <h1 class="titulo">Mis productos</h1>
+        <a class="boton boton--primario" th:href="@{/panel/productos/nuevo}">+ Nuevo</a>
+    </div>
+    <p class="nota">Este es el orden en que los clientes ven los trabajos. Solo aparecen los activos.</p>
+
+    <ul class="lista-productos" th:unless="${#lists.isEmpty(productos)}">
+        <li th:each="p, st : ${productos}" class="tarjeta producto-fila" th:classappend="${!p.activo} ? 'fila-inactiva'">
+            <div class="producto-fila__info">
+                <a th:href="@{/panel/productos/{id}(id=${p.id})}" class="producto-fila__nombre" th:text="${p.nombre}">Portón</a>
+                <span class="nota" th:text="${p.categoria != null ? p.categoria + ' · ' : ''} + (${p.modoCalculo.name() == 'SIMPLE'} ? 'Precio simple' : 'Por materiales') + ' · ' + ${p.unidadMedida.precioPor}">Rejas</span>
+                <span class="estado" th:classappend="${p.activo} ? 'estado-aceptado' : 'estado-terminado'" th:text="${p.activo} ? 'Activo' : 'Inactivo'">Activo</span>
+            </div>
+            <div class="producto-fila__acciones">
+                <form th:action="@{/panel/productos/{id}/subir(id=${p.id})}" method="post">
+                    <button type="submit" class="boton boton--chico" th:disabled="${st.first}" aria-label="Subir">↑</button>
+                </form>
+                <form th:action="@{/panel/productos/{id}/bajar(id=${p.id})}" method="post">
+                    <button type="submit" class="boton boton--chico" th:disabled="${st.last}" aria-label="Bajar">↓</button>
+                </form>
+                <form th:action="@{/panel/productos/{id}/activo(id=${p.id})}" method="post">
+                    <button type="submit" class="boton boton--chico" th:text="${p.activo} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                </form>
+                <form th:action="@{/panel/productos/{id}/duplicar(id=${p.id})}" method="post">
+                    <button type="submit" class="boton boton--chico">Duplicar</button>
+                </form>
+            </div>
+        </li>
+    </ul>
+    <p class="texto-secundario" th:if="${#lists.isEmpty(productos)}">Todavía no cargaste productos.</p>
+
+</main>
+</body>
+</html>

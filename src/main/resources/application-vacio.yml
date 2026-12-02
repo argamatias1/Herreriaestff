@@ -1,0 +1,5 @@
+# Uso: SPRING_PROFILES_ACTIVE=dev,vacio  -> arranca en dev pero SIN datos de ejemplo.
+# Sirve para ver el "primer ingreso guiado" del panel tal como lo vería el herrero en producción.
+spring:
+  flyway:
+    locations: classpath:db/migration

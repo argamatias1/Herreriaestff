@@ -25,3 +25,8 @@ management:
     web:
       exposure:
         include: health
+
+herreria:
+  admin:                      # acceso del herrero: SIEMPRE por variables de entorno
+    usuario: ${ADMIN_USER:}
+    password: ${ADMIN_PASSWORD:}

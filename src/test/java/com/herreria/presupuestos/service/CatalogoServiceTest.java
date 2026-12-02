@@ -3,6 +3,7 @@ package com.herreria.presupuestos.service;
 import com.herreria.presupuestos.dto.ProductoCatalogoDto;
 import com.herreria.presupuestos.model.Producto;
 import com.herreria.presupuestos.model.UnidadMedida;
+import com.herreria.presupuestos.repository.ProductoFotoRepository;
 import com.herreria.presupuestos.repository.ProductoRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,12 +22,16 @@ class CatalogoServiceTest {
     @Mock
     ProductoRepository productoRepository;
 
+    @Mock
+    ProductoFotoRepository fotoRepository;
+
     @InjectMocks
     CatalogoService catalogoService;
 
     @Test
     void convierteLosProductosActivosAlDtoDelCatalogo() {
         Producto p = new Producto();
+        p.setId(7L);
         p.setNombre("Reja de ventana");
         p.setCategoria("Rejas");
         p.setUnidadMedida(UnidadMedida.M2);

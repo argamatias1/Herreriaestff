@@ -58,6 +58,28 @@ public class ValidadorFotos {
         return fotos;
     }
 
+    /** Imagen ya verificada. */
+    public record Imagen(String contentType, byte[] datos, String nombre) {
+    }
+
+    /** Valida una sola imagen (logo, foto de producto...) con el límite de tamaño indicado. */
+    public Imagen validarUna(MultipartFile archivo, long maxBytes, String campo) {
+        String nombre = nombreSeguro(archivo.getOriginalFilename());
+        if (archivo.getSize() > maxBytes) {
+            throw new ValidacionException(campo, "La imagen \"" + nombre + "\" pesa más de " + (maxBytes / 1024 / 1024 > 0 ? maxBytes / 1024 / 1024 + " MB" : maxBytes / 1024 + " KB"));
+        }
+        try {
+            byte[] datos = archivo.getBytes();
+            String tipo = detectarTipo(datos);
+            if (tipo == null) {
+                throw new ValidacionException(campo, "\"" + nombre + "\" no es una imagen válida (usá JPG, PNG o WebP)");
+            }
+            return new Imagen(tipo, datos, nombre);
+        } catch (IOException e) {
+            throw new ValidacionException(campo, "No pudimos leer la imagen \"" + nombre + "\"");
+        }
+    }
+
     /** Devuelve el tipo MIME según la firma del archivo, o null si no es JPG/PNG/WebP. */
     static String detectarTipo(byte[] d) {
         if (d.length >= 3 && (d[0] & 0xFF) == 0xFF && (d[1] & 0xFF) == 0xD8 && (d[2] & 0xFF) == 0xFF) {

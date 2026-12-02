@@ -23,6 +23,8 @@
         <ul class="grilla">
             <li th:each="p : ${productos}">
                 <a class="tarjeta tarjeta--producto" th:href="@{/pedir(producto=${p.id})}">
+                    <img th:unless="${#lists.isEmpty(p.fotoIds)}" class="miniatura" alt="" loading="lazy"
+                         th:src="@{/producto-foto/{f}(f=${p.fotoIds[0]})}">
                     <span class="categoria" th:text="${p.categoria}">Categoría</span>
                     <h3 class="titulo" th:text="${p.nombre}">Producto</h3>
                     <p class="texto-secundario" th:text="${p.descripcion}">Descripción</p>

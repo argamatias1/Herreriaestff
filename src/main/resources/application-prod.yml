@@ -10,3 +10,10 @@ spring:
     locations: classpath:db/migration                     # sin datos de ejemplo: arranca vacía
   thymeleaf:
     cache: true
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true           # Render sirve todo por https
+        http-only: true

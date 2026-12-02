@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Producto</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <p><a th:href="@{/panel/productos}">← Volver a productos</a></p>
+    <h1 class="titulo" th:text="${id == null} ? 'Nuevo producto' : 'Editar producto'">Producto</h1>
+
+    <div class="dos-columnas">
+    <div>
+    <form id="form-producto" th:action="${id == null} ? @{/panel/productos} : @{/panel/productos/{id}(id=${id})}"
+          th:object="${productoForm}" method="post" th:attr="data-preview-url=@{/panel/api/productos/vista-previa}">
+        <div class="alerta" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <ul><li th:each="e : ${#fields.globalErrors()}" th:text="${e}"></li></ul>
+        </div>
+
+        <section class="tarjeta">
+            <h2 class="titulo">Datos</h2>
+            <div class="campo">
+                <label for="nombre">Nombre (lo que ve el cliente)</label>
+                <input type="text" th:field="*{nombre}" maxlength="120" placeholder="Ej. Reja de ventana">
+                <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+            </div>
+            <div class="campo">
+                <label for="categoria">Categoría</label>
+                <input type="text" th:field="*{categoria}" maxlength="80" placeholder="Ej. Rejas">
+                <span class="error" th:if="${#fields.hasErrors('categoria')}" th:errors="*{categoria}"></span>
+            </div>
+            <div class="campo">
+                <label for="descripcion">Descripción</label>
+                <textarea th:field="*{descripcion}" maxlength="1000" placeholder="Una o dos líneas para el cliente"></textarea>
+                <span class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+            </div>
+            <label class="check"><input type="checkbox" th:field="*{activo}"> Activo (visible para los clientes)</label>
+        </section>
+
+        <section class="tarjeta">
+            <h2 class="titulo">Cómo se calcula el precio</h2>
+            <div class="campo">
+                <label for="unidadMedida">Se mide en</label>
+                <select th:field="*{unidadMedida}">
+                    <option th:each="u : ${unidades}" th:value="${u}" th:text="${u.etiqueta}">m²</option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('unidadMedida')}" th:errors="*{unidadMedida}"></span>
+            </div>
+
+            <div class="modo-opciones" role="radiogroup" aria-label="Modo de cálculo">
+                <label class="opcion">
+                    <input type="radio" th:field="*{modoCalculo}" value="SIMPLE">
+                    <span class="tarjeta tarjeta--2"><strong>Precio simple</strong><span class="nota">Un precio fijo por unidad de medida.</span></span>
+                </label>
+                <label class="opcion">
+                    <input type="radio" th:field="*{modoCalculo}" value="MATERIALES">
+                    <span class="tarjeta tarjeta--2"><strong>Por materiales</strong><span class="nota">Suma de materiales + mano de obra.</span></span>
+                </label>
+            </div>
+
+            <div id="bloque-simple" class="bloque-modo">
+                <div class="campo">
+                    <label for="precioUnitario" data-etiqueta-precio>Precio por unidad ($)</label>
+                    <input type="number" th:field="*{precioUnitario}" min="0" step="0.01" inputmode="decimal">
+                    <span class="error" th:if="${#fields.hasErrors('precioUnitario')}" th:errors="*{precioUnitario}"></span>
+                </div>
+            </div>
+
+            <div id="bloque-materiales" class="bloque-modo">
+                <div class="campo">
+                    <label for="manoObraUnitaria" data-etiqueta-mano>Mano de obra por unidad ($)</label>
+                    <input type="number" th:field="*{manoObraUnitaria}" min="0" step="0.01" inputmode="decimal">
+                    <span class="error" th:if="${#fields.hasErrors('manoObraUnitaria')}" th:errors="*{manoObraUnitaria}"></span>
+                </div>
+                <h3 class="titulo">Materiales que lleva <span data-etiqueta-por>por unidad</span></h3>
+                <p class="nota">Cantidad en la unidad de uso del material (metros, kg, unidades o m²).</p>
+                <span class="error" th:if="${#fields.hasErrors('materiales')}" th:errors="*{materiales}"></span>
+                <div id="filas-materiales">
+                    <div class="fila-material" th:each="l, st : *{materiales}">
+                        <select th:field="*{materiales[__${st.index}__].materialId}" aria-label="Material">
+                            <option value="">Elegí un material</option>
+                            <option th:each="m : ${materialesDisponibles}" th:value="${m.id}" th:attr="data-uso=${m.unidadCompra.unidadDeUso}"
+                                    th:text="${m.nombre}">Caño</option>
+                        </select>
+                        <input type="number" th:field="*{materiales[__${st.index}__].cantidad}" min="0.001" step="0.001" inputmode="decimal" placeholder="Cantidad" aria-label="Cantidad">
+                        <span class="uso" data-uso-label></span>
+                        <button type="button" class="boton boton--chico boton--peligro" data-quitar aria-label="Quitar">✕</button>
+                        <span class="error" th:if="${#fields.hasErrors('materiales[__${st.index}__].materialId')}" th:errors="*{materiales[__${st.index}__].materialId}"></span>
+                        <span class="error" th:if="${#fields.hasErrors('materiales[__${st.index}__].cantidad')}" th:errors="*{materiales[__${st.index}__].cantidad}"></span>
+                    </div>
+                </div>
+                <button type="button" class="boton boton--chico" id="btn-agregar-material">+ Agregar material</button>
+                <p class="nota" th:if="${#lists.isEmpty(materialesDisponibles)}">Todavía no cargaste materiales. <a th:href="@{/panel/materiales/nuevo}">Cargar uno</a></p>
+            </div>
+
+            <div class="fila">
+                <div class="campo">
+                    <label for="medidaMinima" data-etiqueta-minima>Medida mínima</label>
+                    <input type="number" th:field="*{medidaMinima}" min="0" step="0.01" inputmode="decimal">
+                    <span class="error" th:if="${#fields.hasErrors('medidaMinima')}" th:errors="*{medidaMinima}"></span>
+                </div>
+                <div class="campo">
+                    <label for="cargoFijo">Cargo fijo ($, ej. colocación o flete)</label>
+                    <input type="number" th:field="*{cargoFijo}" min="0" step="0.01" inputmode="decimal">
+                    <span class="error" th:if="${#fields.hasErrors('cargoFijo')}" th:errors="*{cargoFijo}"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta">
+            <h2 class="titulo">Terminaciones disponibles</h2>
+            <p class="nota" th:if="${#lists.isEmpty(terminacionesDisponibles)}">Todavía no cargaste terminaciones. <a th:href="@{/panel/terminaciones/nueva}">Cargar una</a></p>
+            <label class="check" th:each="t : ${terminacionesDisponibles}">
+                <input type="checkbox" name="terminacionIds" th:value="${t.id}" th:checked="${#lists.contains(productoForm.terminacionIds, t.id)}"
+                       th:attr="data-por-m2=${t.tipoPrecio.name() == 'POR_M2'}, data-nombre=${t.nombre}">
+                <span th:text="${t.nombre} + (${t.tipoPrecio.name() == 'POR_M2'} ? ' (por m²)' : ' (% extra)') + (${!t.activa} ? ' · inactiva' : '')">Pintura</span>
+            </label>
+            <span class="error" th:if="${#fields.hasErrors('terminacionIds')}" th:errors="*{terminacionIds}"></span>
+        </section>
+
+        <button type="submit" class="boton boton--primario boton--bloque">Guardar producto</button>
+    </form>
+
+    <!--/* Plantilla de una fila nueva de material (la usa el JS) */-->
+    <template id="tpl-material">
+        <div class="fila-material">
+            <select name="materiales[__I__].materialId" aria-label="Material">
+                <option value="">Elegí un material</option>
+                <option th:each="m : ${materialesDisponibles}" th:value="${m.id}" th:attr="data-uso=${m.unidadCompra.unidadDeUso}" th:text="${m.nombre}">Caño</option>
+            </select>
+            <input type="number" name="materiales[__I__].cantidad" min="0.001" step="0.001" inputmode="decimal" placeholder="Cantidad" aria-label="Cantidad">
+            <span class="uso" data-uso-label></span>
+            <button type="button" class="boton boton--chico boton--peligro" data-quitar aria-label="Quitar">✕</button>
+        </div>
+    </template>
+    </div>
+
+    <div>
+        <!-- Vista previa -->
+        <section class="tarjeta tarjeta--2 vista-previa" id="vista-previa" aria-live="polite">
+            <h2 class="titulo">Vista previa</h2>
+            <p class="nota">Probá cuánto saldría un trabajo de ejemplo con los datos de arriba (sin guardar).</p>
+            <div class="fila">
+                <div class="campo" data-pv="ancho"><label for="pvAncho">Ancho (m)</label><input type="number" id="pvAncho" value="2" min="0.01" step="0.01" inputmode="decimal"></div>
+                <div class="campo" data-pv="alto"><label for="pvAlto">Alto (m)</label><input type="number" id="pvAlto" value="1.5" min="0.01" step="0.01" inputmode="decimal"></div>
+            </div>
+            <div class="campo" data-pv="cantidad"><label for="pvCantidad">Cantidad</label><input type="number" id="pvCantidad" value="1" min="1" max="999" step="1"></div>
+            <div class="campo"><label for="pvTerminacion">Terminación</label>
+                <select id="pvTerminacion"><option value="">Sin terminación</option></select></div>
+            <div class="precio" id="pv-total">—</div>
+            <p class="nota" id="pv-mensaje"></p>
+            <ul class="lineas" id="pv-lineas"></ul>
+            <dl class="pv-interno" id="pv-interno" hidden>
+                <dt>Tu costo</dt><dd id="pv-costo"></dd>
+                <dt>Margen</dt><dd id="pv-margen"></dd>
+            </dl>
+        </section>
+
+        <!-- Fotos de ejemplo (solo cuando el producto ya existe) -->
+        <section class="tarjeta" th:if="${id != null}">
+            <h2 class="titulo">Fotos de trabajos hechos</h2>
+            <p class="nota" th:text="'Las ven los clientes al elegir este trabajo. Hasta ' + ${maxFotos} + ' fotos de 2 MB.'">Fotos</p>
+            <div class="fotos" th:unless="${#lists.isEmpty(fotoIds)}">
+                <div class="foto-item" th:each="fid : ${fotoIds}">
+                    <img th:src="@{/producto-foto/{f}(f=${fid})}" alt="Foto de ejemplo" loading="lazy">
+                    <form th:action="@{/panel/productos/{id}/fotos/{f}/eliminar(id=${id},f=${fid})}" method="post">
+                        <button type="submit" class="boton boton--chico boton--peligro">Quitar</button>
+                    </form>
+                </div>
+            </div>
+            <form th:action="@{/panel/productos/{id}/fotos(id=${id})}" method="post" enctype="multipart/form-data">
+                <div class="campo">
+                    <label for="fotos">Agregar fotos</label>
+                    <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/webp" multiple required>
+                </div>
+                <button type="submit" class="boton boton--bloque">Subir fotos</button>
+            </form>
+        </section>
+        <p class="nota" th:if="${id == null}">Guardá el producto para poder agregarle fotos de ejemplo.</p>
+    </div>
+    </div>
+
+    <script th:src="@{/js/producto-form.js}" defer></script>
+</main>
+</body>
+</html>

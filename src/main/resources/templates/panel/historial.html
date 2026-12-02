@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Historial de precios</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <div class="barra-titulo">
+        <h1 class="titulo">Historial de precios</h1>
+        <a class="boton" th:href="@{/panel/precios}">Nuevo aumento</a>
+    </div>
+    <p class="texto-secundario" th:if="${#lists.isEmpty(historial)}">Todavía no hay cambios de precio registrados.</p>
+    <div class="tabla-scroll" th:unless="${#lists.isEmpty(historial)}">
+        <table class="tabla">
+            <thead><tr><th>Fecha</th><th>Concepto</th><th class="num">Antes</th><th class="num">Después</th><th>Motivo</th></tr></thead>
+            <tbody>
+            <tr th:each="h : ${historial}">
+                <td th:text="${#temporals.format(h.fecha, 'dd/MM/yyyy HH:mm')}">Fecha</td>
+                <td th:text="${h.entidadNombre}">Caño</td>
+                <td class="num" th:text="${@fmt.peso(h.precioAnterior)}">$</td>
+                <td class="num" th:text="${@fmt.peso(h.precioNuevo)}">$</td>
+                <td th:text="${h.motivo}">Motivo</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

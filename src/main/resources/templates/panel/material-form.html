@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Material</title></head>
+<body>
+<main class="contenedor contenedor--panel contenedor--form">
+    <p><a th:href="@{/panel/materiales}">← Volver a materiales</a></p>
+    <h1 class="titulo" th:text="${id == null} ? 'Nuevo material' : 'Editar material'">Material</h1>
+    <form th:action="${id == null} ? @{/panel/materiales} : @{/panel/materiales/{id}(id=${id})}" th:object="${material}" method="post">
+        <div class="alerta" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <ul><li th:each="e : ${#fields.globalErrors()}" th:text="${e}"></li></ul>
+        </div>
+        <section class="tarjeta">
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" th:field="*{nombre}" maxlength="120" placeholder="Ej. Caño 40x40">
+                <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+            </div>
+            <div class="campo">
+                <label for="unidadCompra">¿Cómo lo comprás?</label>
+                <select th:field="*{unidadCompra}">
+                    <option th:each="u : ${unidades}" th:value="${u}" th:text="${u.etiqueta} + ' (se usa en ' + ${u.unidadDeUso} + ')'">barra</option>
+                </select>
+                <span class="error" th:if="${#fields.hasErrors('unidadCompra')}" th:errors="*{unidadCompra}"></span>
+            </div>
+            <div class="campo">
+                <label for="contenidoUnidadCompra">¿Cuánto trae cada unidad que comprás?</label>
+                <input type="number" th:field="*{contenidoUnidadCompra}" min="0.001" step="0.001" inputmode="decimal">
+                <span class="nota">Barra de 6 m → 6 · Plancha de 1,2 × 2,4 m → 2,88 (m²) · Por kg, metro o unidad → 1.</span>
+                <span class="error" th:if="${#fields.hasErrors('contenidoUnidadCompra')}" th:errors="*{contenidoUnidadCompra}"></span>
+            </div>
+            <div class="campo">
+                <label for="precio">Precio de cada unidad que comprás ($)</label>
+                <input type="number" th:field="*{precio}" min="0" step="0.01" inputmode="decimal">
+                <span class="error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></span>
+            </div>
+        </section>
+        <button type="submit" class="boton boton--primario boton--bloque">Guardar</button>
+    </form>
+</main>
+</body>
+</html>

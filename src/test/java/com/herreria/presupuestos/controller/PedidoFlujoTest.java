@@ -19,6 +19,7 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -38,7 +39,7 @@ class PedidoFlujoTest {
     }
 
     private MockMultipartHttpServletRequestBuilder pedidoValido() {
-        return (MockMultipartHttpServletRequestBuilder) multipart("/pedir")
+        return (MockMultipartHttpServletRequestBuilder) multipart("/pedir").with(csrf())
                 .param("productoId", idProducto("Portón corredizo").toString())
                 .param("ancho", "2").param("alto", "3").param("cantidad", "1")
                 .param("clienteNombre", "Juan Pérez").param("clienteTelefono", "11 5555-1234")
@@ -105,7 +106,7 @@ class PedidoFlujoTest {
     @Test
     void sinNombreNiTelefonoVuelveAlFormularioConErroresEnEspanol() throws Exception {
         long antes = pedidos.count();
-        mvc.perform(multipart("/pedir").param("productoId", idProducto("Portón corredizo").toString())
+        mvc.perform(multipart("/pedir").with(csrf()).param("productoId", idProducto("Portón corredizo").toString())
                         .param("ancho", "2").param("alto", "3").param("cantidad", "1"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("pedir"))
@@ -117,7 +118,7 @@ class PedidoFlujoTest {
     @Test
     void medidasInvalidasSeMuestranEnElCampoCorrespondiente() throws Exception {
         long antes = pedidos.count();
-        mvc.perform(multipart("/pedir").param("productoId", idProducto("Portón corredizo").toString())
+        mvc.perform(multipart("/pedir").with(csrf()).param("productoId", idProducto("Portón corredizo").toString())
                         .param("ancho", "0").param("alto", "3").param("cantidad", "1")
                         .param("clienteNombre", "Ana").param("clienteTelefono", "1155551234"))
                 .andExpect(status().isOk())
@@ -136,7 +137,7 @@ class PedidoFlujoTest {
 
     @Test
     void numeroInvalidoNoRompeElFormulario() throws Exception {
-        mvc.perform(multipart("/pedir").param("productoId", idProducto("Portón corredizo").toString())
+        mvc.perform(multipart("/pedir").with(csrf()).param("productoId", idProducto("Portón corredizo").toString())
                         .param("ancho", "abc").param("alto", "3")
                         .param("clienteNombre", "Ana").param("clienteTelefono", "1155551234"))
                 .andExpect(status().isOk())

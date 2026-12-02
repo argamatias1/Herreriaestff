@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Terminaciones</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <div class="barra-titulo">
+        <h1 class="titulo">Terminaciones</h1>
+        <a class="boton boton--primario" th:href="@{/panel/terminaciones/nueva}">+ Nueva</a>
+    </div>
+    <div class="tabla-scroll" th:unless="${#lists.isEmpty(terminaciones)}">
+        <table class="tabla">
+            <thead><tr><th>Nombre</th><th>Se cobra</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${terminaciones}" th:classappend="${!t.activa} ? 'fila-inactiva'">
+                <td><a th:href="@{/panel/terminaciones/{id}(id=${t.id})}" th:text="${t.nombre}">Pintura</a></td>
+                <td th:text="${t.tipoPrecio.name() == 'POR_M2'} ? ${@fmt.peso(t.valor)} + ' por m²' : ${@fmt.numero(t.valor)} + ' % extra'">$ 6.000 por m²</td>
+                <td th:text="${t.activa} ? 'Activa' : 'Inactiva'">Activa</td>
+                <td class="acciones">
+                    <form th:action="@{/panel/terminaciones/{id}/activa(id=${t.id})}" method="post">
+                        <button type="submit" class="boton boton--chico" th:text="${t.activa} ? 'Desactivar' : 'Activar'">Desactivar</button>
+                    </form>
+                    <form th:action="@{/panel/terminaciones/{id}/eliminar(id=${t.id})}" method="post"
+                          onsubmit="return confirm('¿Eliminar esta terminación? Se quita también de los productos.')">
+                        <button type="submit" class="boton boton--chico boton--peligro">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <p class="texto-secundario" th:if="${#lists.isEmpty(terminaciones)}">Todavía no cargaste terminaciones.</p>
+    <p class="nota">Una terminación "por m²" solo se puede usar en trabajos medidos en m². Las de porcentaje sirven para cualquier trabajo.</p>
+    <p class="continuar" th:if="${pasosSetup != null and pasosSetup[2].completo}">
+        <a class="boton boton--primario boton--bloque" th:href="@{/panel}">Continuar al siguiente paso →</a>
+    </p>
+</main>
+</body>
+</html>

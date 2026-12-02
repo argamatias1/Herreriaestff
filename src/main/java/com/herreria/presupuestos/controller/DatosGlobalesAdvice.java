@@ -1,6 +1,6 @@
 package com.herreria.presupuestos.controller;
 
-import com.herreria.presupuestos.model.Herreria;
+import com.herreria.presupuestos.dto.HerreriaPublicaDto;
 import com.herreria.presupuestos.service.HerreriaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -14,7 +14,7 @@ public class DatosGlobalesAdvice {
     private final HerreriaService herreriaService;
 
     @ModelAttribute("herreria")
-    public Herreria herreria() {
-        return herreriaService.obtener().orElse(null);
+    public HerreriaPublicaDto herreria() {
+        return herreriaService.publica().orElse(null);
     }
 }

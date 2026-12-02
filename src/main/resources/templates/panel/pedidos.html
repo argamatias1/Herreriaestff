@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Pedidos</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <h1 class="titulo">Pedidos</h1>
+
+    <div class="contadores">
+        <a class="contador" th:href="@{/panel/pedidos(estado='NUEVO')}">
+            <span class="contador__numero" th:text="${contadores.get(estados[0])}">0</span>
+            <span class="contador__etiqueta">Nuevos</span>
+        </a>
+        <a class="contador" th:href="@{/panel/pedidos(estado='POR_VISITAR')}">
+            <span class="contador__numero" th:text="${contadores.get(estados[1])}">0</span>
+            <span class="contador__etiqueta">Por visitar</span>
+        </a>
+        <a class="contador" th:href="@{/panel/pedidos(estado='ACEPTADO')}">
+            <span class="contador__numero" th:text="${contadores.get(estados[3])}">0</span>
+            <span class="contador__etiqueta">Aceptados</span>
+        </a>
+    </div>
+
+    <nav class="filtros" aria-label="Filtrar por estado">
+        <a th:href="@{/panel/pedidos}" th:classappend="${filtro == null} ? 'activo'">Todos</a>
+        <a th:each="e : ${estados}" th:href="@{/panel/pedidos(estado=${e})}"
+           th:classappend="${filtro == e} ? 'activo'" th:text="${e.etiqueta + ' (' + contadores.get(e) + ')'}">Nuevo</a>
+    </nav>
+
+    <p class="texto-secundario" th:if="${#lists.isEmpty(pedidos)}">No hay pedidos para mostrar.</p>
+
+    <ul class="lista-pedidos">
+        <li th:each="p : ${pedidos}">
+            <a class="tarjeta pedido-card" th:href="@{/panel/pedidos/{id}(id=${p.id})}">
+                <div class="pedido-card__fila">
+                    <strong class="pedido-card__titulo" th:text="${p.productoNombre}">Producto</strong>
+                    <span class="estado" th:classappend="'estado-' + ${p.estado.cssClass}" th:text="${p.estado.etiqueta}">Nuevo</span>
+                </div>
+                <div class="texto-secundario" th:text="${p.medidas}">2 × 1,5 m</div>
+                <div class="pedido-card__fila">
+                    <span th:text="${p.clienteNombre} + (${p.zona != null} ? ' · ' + ${p.zona} : '')">Cliente</span>
+                    <span class="pedido-card__precio" th:text="${@fmt.peso(p.precioFinal != null ? p.precioFinal : p.precioEstimado)}">$ 0</span>
+                </div>
+                <div class="nota" th:text="${#temporals.format(p.fechaCreacion, 'dd/MM/yyyy HH:mm')} + (${p.precioFinal == null} ? ' · estimado' : ' · precio final')">Fecha</div>
+            </a>
+        </li>
+    </ul>
+</main>
+</body>
+</html>

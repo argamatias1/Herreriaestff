@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Ingreso del herrero</title>
+</head>
+<body>
+<main class="contenedor">
+    <section class="tarjeta">
+        <h1 class="titulo">Ingreso del herrero</h1>
+        <div class="alerta" role="alert" th:if="${param.error}">Usuario o contraseña incorrectos.</div>
+        <form th:action="@{/panel/login}" method="post">
+            <div class="campo">
+                <label for="username">Usuario</label>
+                <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+            </div>
+            <div class="campo">
+                <label for="password">Contraseña</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="boton boton--primario boton--bloque">Entrar</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

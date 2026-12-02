@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Aumento de precios</title></head>
+<body>
+<main class="contenedor contenedor--panel contenedor--form">
+    <h1 class="titulo">Aumento masivo de precios</h1>
+    <p class="texto-secundario">Subí varios precios de una vez. Primero vas a ver qué cambiaría y recién después se aplica.
+        Los pedidos ya enviados <strong>no cambian</strong>: guardan los precios que se usaron.</p>
+
+    <form th:action="@{/panel/precios/vista-previa}" th:object="${aumentoForm}" method="post">
+        <section class="tarjeta">
+            <div class="campo">
+                <label for="porcentaje">Aumento (%)</label>
+                <input type="number" th:field="*{porcentaje}" min="0.1" max="100" step="0.1" inputmode="decimal" placeholder="Ej. 10" required autofocus>
+                <span class="error" th:if="${#fields.hasErrors('porcentaje')}" th:errors="*{porcentaje}"></span>
+            </div>
+        </section>
+
+        <section class="tarjeta">
+            <h2 class="titulo">¿Qué precios suben?</h2>
+            <h3 class="titulo">Materiales</h3>
+            <p class="nota" th:if="${#lists.isEmpty(materiales)}">No hay materiales cargados.</p>
+            <label class="check" th:each="m : ${materiales}">
+                <input type="checkbox" name="materialIds" th:value="${m.id}" th:checked="${#lists.contains(aumentoForm.materialIds, m.id)}">
+                <span th:text="${m.nombre} + ' · ' + ${@fmt.peso(m.precio)}">Caño</span>
+            </label>
+            <h3 class="titulo">Otros</h3>
+            <label class="check"><input type="checkbox" th:field="*{incluirTerminaciones}"> Terminaciones cobradas por m²</label>
+            <label class="check"><input type="checkbox" th:field="*{incluirProductos}"> Productos (precio, mano de obra y cargo fijo)</label>
+        </section>
+
+        <button type="submit" class="boton boton--primario boton--bloque">Ver qué cambiaría</button>
+    </form>
+    <p><a th:href="@{/panel/precios/historial}">Ver historial de cambios →</a></p>
+</main>
+</body>
+</html>

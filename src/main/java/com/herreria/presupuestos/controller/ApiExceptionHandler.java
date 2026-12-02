@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.List;
 
-/** Errores de la API en JSON y en español. Solo aplica a EstimadoRestController. */
-@RestControllerAdvice(assignableTypes = EstimadoRestController.class)
+/** Errores de las APIs JSON, en español. */
+@RestControllerAdvice(assignableTypes = {EstimadoRestController.class, com.herreria.presupuestos.controller.panel.ProductoPreviewController.class})
 public class ApiExceptionHandler {
 
     @ExceptionHandler(ValidacionException.class)

@@ -14,9 +14,9 @@ import java.util.List;
  */
 public record ProductoCatalogoDto(Long id, String nombre, String categoria, String descripcion, String unidad,
                                   UnidadMedida unidadMedida, BigDecimal medidaMinima,
-                                  List<TerminacionDto> terminaciones) {
+                                  List<TerminacionDto> terminaciones, List<Long> fotoIds) {
 
-    public static ProductoCatalogoDto desde(Producto p) {
+    public static ProductoCatalogoDto desde(Producto p, List<Long> fotoIds) {
         List<TerminacionDto> terminaciones = p.getTerminaciones().stream()
                 .filter(Terminacion::isActiva)
                 .filter(t -> t.aplicaA(p.getUnidadMedida()))
@@ -24,6 +24,6 @@ public record ProductoCatalogoDto(Long id, String nombre, String categoria, Stri
                 .map(TerminacionDto::desde)
                 .toList();
         return new ProductoCatalogoDto(p.getId(), p.getNombre(), p.getCategoria(), p.getDescripcion(),
-                p.getUnidadMedida().getPrecioPor(), p.getUnidadMedida(), p.getMedidaMinima(), terminaciones);
+                p.getUnidadMedida().getPrecioPor(), p.getUnidadMedida(), p.getMedidaMinima(), terminaciones, fotoIds);
     }
 }

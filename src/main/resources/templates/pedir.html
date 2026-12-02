@@ -10,7 +10,7 @@
 
     <div class="alerta" role="alert" th:if="${avisoError}" th:text="${avisoError}"></div>
     <form id="form-pedido" th:action="@{/pedir}" th:object="${pedidoForm}" method="post"
-          enctype="multipart/form-data" th:attr="data-estimado-url=@{/api/estimado}">
+          enctype="multipart/form-data" th:attr="data-estimado-url=@{/api/estimado}, data-fotos-url=@{/producto-foto/}">
 
         <div class="alerta" role="alert" th:if="${#fields.hasGlobalErrors()}">
             <strong>Revisá estos datos:</strong>
@@ -34,6 +34,10 @@
             </li>
         </ul>
         <p class="error" th:if="${#fields.hasErrors('productoId')}" th:errors="*{productoId}"></p>
+        <div id="galeria" class="galeria" hidden>
+            <p class="nota">Trabajos que hicimos</p>
+            <div class="galeria__fotos"></div>
+        </div>
 
         <!-- 2. Medidas y terminación -->
         <h2 class="paso-titulo"><span class="paso-numero">2</span> Medidas</h2>
@@ -79,6 +83,7 @@
             <label for="fotos">Fotos del lugar (opcional, hasta 3 de 2 MB)</label>
             <input type="file" id="fotos" name="fotos" accept="image/jpeg,image/png,image/webp" multiple>
             <span class="error" id="error-fotos"></span>
+            <span class="error" th:if="${#fields.hasErrors('fotos')}" th:errors="*{fotos}"></span>
         </div>
         <div class="campo">
             <label for="descripcion">Contanos qué necesitás (opcional)</label>
