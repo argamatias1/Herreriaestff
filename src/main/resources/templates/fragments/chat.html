@@ -4,13 +4,13 @@
 <!--/*
     Chat de un pedido (cliente y herrero). Parámetros:
     modo: 'cliente' | 'herrero' · codigo: código de seguimiento · estado: nombre del estado actual
-    mensajesUrl / fotoUrl / fotoEnviarUrl / aceptarUrl / leerUrl: endpoints HTTP de cada lado
+    mensajesUrl / fotoUrl / fotoEnviarUrl / aceptarUrl / leerUrl / pdfUrl: endpoints HTTP de cada lado
 */-->
-<section th:fragment="chat(modo, codigo, estado, mensajesUrl, fotoUrl, fotoEnviarUrl, aceptarUrl, leerUrl)"
+<section th:fragment="chat(modo, codigo, estado, mensajesUrl, fotoUrl, fotoEnviarUrl, aceptarUrl, leerUrl, pdfUrl)"
          id="chat" class="chat tarjeta"
          th:attr="data-modo=${modo}, data-codigo=${codigo}, data-estado=${estado}, data-mensajes-url=${mensajesUrl},
                   data-foto-url=${fotoUrl}, data-foto-enviar-url=${fotoEnviarUrl}, data-aceptar-url=${aceptarUrl},
-                  data-leer-url=${leerUrl}">
+                  data-leer-url=${leerUrl}, data-pdf-url=${pdfUrl}">
 
     <!--/* Barra de progreso: Pedido → Visita → Presupuesto → Trabajo → Listo */-->
     <ol class="progreso" id="progreso" aria-label="Avance del pedido">

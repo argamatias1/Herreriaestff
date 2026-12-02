@@ -8,6 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Valida las fotos que sube el cliente: máximo 3, hasta 2 MB cada una y solo JPG, PNG o WebP.
@@ -64,6 +65,11 @@ public class ValidadorFotos {
 
     /** Valida una sola imagen (logo, foto de producto...) con el límite de tamaño indicado. */
     public Imagen validarUna(MultipartFile archivo, long maxBytes, String campo) {
+        return validarUna(archivo, maxBytes, campo, Set.of("image/jpeg", "image/png", "image/webp"));
+    }
+
+    /** Igual que la anterior, pero limitando los tipos de imagen aceptados. */
+    public Imagen validarUna(MultipartFile archivo, long maxBytes, String campo, Set<String> tiposPermitidos) {
         String nombre = nombreSeguro(archivo.getOriginalFilename());
         if (archivo.getSize() > maxBytes) {
             throw new ValidacionException(campo, "La imagen \"" + nombre + "\" pesa más de " + (maxBytes / 1024 / 1024 > 0 ? maxBytes / 1024 / 1024 + " MB" : maxBytes / 1024 + " KB"));
@@ -73,6 +79,10 @@ public class ValidadorFotos {
             String tipo = detectarTipo(datos);
             if (tipo == null) {
                 throw new ValidacionException(campo, "\"" + nombre + "\" no es una imagen válida (usá JPG, PNG o WebP)");
+            }
+            if (!tiposPermitidos.contains(tipo)) {
+                throw new ValidacionException(campo, "\"" + nombre + "\" es " + tipo.substring(6).toUpperCase()
+                        + ": en este campo solo se aceptan " + tiposPermitidos.stream().map(t -> t.substring(6).toUpperCase()).sorted().collect(java.util.stream.Collectors.joining(" o ")));
             }
             return new Imagen(tipo, datos, nombre);
         } catch (IOException e) {

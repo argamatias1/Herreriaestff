@@ -263,7 +263,12 @@ class ChatWebSocketTest {
 
         s.subscribe("/topic/chat/" + codigo(pedidoB), escucha);
 
-        assertThat(escucha.errores.poll(5, TimeUnit.SECONDS)).as("el servidor rechaza la suscripción").contains("otro pedido");
+        // el servidor manda un ERROR ("otro pedido") y cierra la conexión; puede llegar primero cualquiera de los dos avisos
+        assertThat(escucha.errores.poll(5, TimeUnit.SECONDS)).as("el servidor rechaza la suscripción").isNotNull();
+        Thread.sleep(300);
+        List<String> avisos = new ArrayList<>(escucha.errores);
+        assertThat(avisos).noneMatch(a -> a.contains("Mensaje"));      // y no se entregó ningún chat ajeno
+        assertThat(escucha.recibidos).isEmpty();
     }
 
     @Test

@@ -87,4 +87,13 @@ public class Pedido {
     void alActualizar() {
         this.fechaActualizacion = LocalDateTime.now();
     }
+
+    /**
+     * El cliente puede descargar el presupuesto recién cuando el herrero lo envió (hay precio final y fecha
+     * de envío) y el pedido sigue vigente. Un precio cargado pero no enviado no se le muestra.
+     */
+    public boolean presupuestoEnviado() {
+        return precioFinal != null && fechaPresupuesto != null
+                && (estado == EstadoPedido.PRESUPUESTADO || estado == EstadoPedido.ACEPTADO || estado == EstadoPedido.TERMINADO);
+    }
 }

@@ -14,7 +14,8 @@
 
     <section th:replace="~{fragments/chat :: chat('herrero', ${pedido.codigo}, ${pedido.estado.name()},
             @{/panel/pedidos/{id}/chat/mensajes(id=${pedido.id})}, @{/panel/pedidos/{id}/chat/foto/(id=${pedido.id})},
-            @{/panel/pedidos/{id}/chat/foto(id=${pedido.id})}, '', @{/panel/pedidos/{id}/chat/leer(id=${pedido.id})})}"></section>
+            @{/panel/pedidos/{id}/chat/foto(id=${pedido.id})}, '', @{/panel/pedidos/{id}/chat/leer(id=${pedido.id})},
+            @{/panel/pedidos/{id}/presupuesto.pdf(id=${pedido.id})})}"></section>
 
     <div class="dos-columnas dos-columnas--separado">
         <div>
@@ -77,6 +78,11 @@
                     <button type="submit" class="boton boton--bloque">Guardar precio final</button>
                 </form>
                 <p class="nota" th:if="${pedido.precioFinal != null}" th:text="'Precio final actual: ' + ${@fmt.peso(pedido.precioFinal)}">Final</p>
+                <a class="boton boton--bloque" th:if="${pedido.precioFinal != null}" target="_blank" rel="noopener"
+                   th:href="@{/panel/pedidos/{id}/presupuesto.pdf(id=${pedido.id})}">
+                    <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+                    Descargar PDF del presupuesto
+                </a>
 
                 <form th:if="${pedido.precioFinal != null and pedido.estado.name() != 'ACEPTADO' and pedido.estado.name() != 'TERMINADO'}"
                       th:action="@{/panel/pedidos/{id}/presupuesto(id=${pedido.id})}" method="post" class="form-precio" data-oculto-si-aceptado>

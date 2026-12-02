@@ -53,7 +53,7 @@ public class NegocioService {
         h.setCondicionesPago(vacioANulo(f.getCondicionesPago()));
 
         if (f.getLogo() != null && !f.getLogo().isEmpty()) {
-            var imagen = validadorImagenes.validarUna(f.getLogo(), MAX_LOGO_BYTES, "logo");
+            var imagen = validadorImagenes.validarUna(f.getLogo(), MAX_LOGO_BYTES, "logo", java.util.Set.of("image/jpeg", "image/png"));   // el PDF no lee WebP
             h.setLogo(imagen.datos());
             h.setLogoContentType(imagen.contentType());
         } else if (f.isQuitarLogo()) {

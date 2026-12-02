@@ -17,7 +17,9 @@ import java.math.BigDecimal;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /** Gestión de pedidos desde el panel del herrero. */
 @Service
@@ -110,7 +112,11 @@ public class PedidoPanelService {
             return null;
         }
         try {
-            return objectMapper.readValue(p.getSnapshotDesglose(), ResultadoPresupuesto.class);
+            ResultadoPresupuesto r = objectMapper.readValue(p.getSnapshotDesglose(), ResultadoPresupuesto.class);
+            // una copia incompleta no se muestra (así la pantalla nunca se rompe por un dato faltante)
+            boolean completa = Stream.of(r.medidaCobrada(), r.precioBase(), r.materiales(), r.manoObra(), r.terminacion(),
+                    r.cargoFijo(), r.subtotal(), r.margenPct(), r.margen(), r.total()).allMatch(Objects::nonNull);
+            return completa ? r : null;
         } catch (Exception e) {
             return null;
         }

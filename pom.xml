@@ -51,6 +51,13 @@
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
 
+        <!-- PDF del presupuesto (3.0.x: bytecode Java 21; la 4.x exige Java 25) -->
+        <dependency>
+            <groupId>com.github.librepdf</groupId>
+            <artifactId>openpdf</artifactId>
+            <version>3.0.7</version>
+        </dependency>
+
         <!-- Migraciones -->
         <dependency>
             <groupId>org.flywaydb</groupId>

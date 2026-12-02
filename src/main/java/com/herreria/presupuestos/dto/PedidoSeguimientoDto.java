@@ -13,12 +13,12 @@ import java.util.Locale;
 public record PedidoSeguimientoDto(String codigo, String productoNombre, String medidas, String terminacion,
                                    String zona, String descripcion, String clienteNombre, EstadoPedido estado,
                                    BigDecimal precioEstimado, BigDecimal precioFinal, LocalDateTime fechaCreacion,
-                                   List<Long> fotoIds) {
+                                   List<Long> fotoIds, boolean pdfDisponible) {
 
     public static PedidoSeguimientoDto desde(Pedido p, List<Long> fotoIds) {
         return new PedidoSeguimientoDto(p.getCodigoSeguimiento().toString(), p.getProductoNombre(), medidas(p),
                 p.getTerminacionNombre(), p.getZona(), p.getDescripcion(), p.getClienteNombre(), p.getEstado(),
-                p.getPrecioEstimado(), p.getPrecioFinal(), p.getFechaCreacion(), fotoIds);
+                p.getPrecioEstimado(), p.getPrecioFinal(), p.getFechaCreacion(), fotoIds, p.presupuestoEnviado());
     }
 
     /** Texto legible de las medidas: "2 × 1,5 m", "8 escalones"... */

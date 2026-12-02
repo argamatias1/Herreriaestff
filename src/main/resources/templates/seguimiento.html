@@ -17,11 +17,16 @@
         <div class="precio"
              th:text="'$ ' + ${#numbers.formatDecimal(pedido.precioFinal != null ? pedido.precioFinal : pedido.precioEstimado, 1, 'POINT', 0, 'COMMA')}">$ 0</div>
         <p class="nota" th:if="${pedido.precioFinal == null}">Valor aproximado. El presupuesto final se confirma después de ver el trabajo.</p>
+        <a class="boton boton--bloque boton--separado" th:if="${pedido.pdfDisponible}" target="_blank" rel="noopener"
+           th:href="@{/seguimiento/{c}/presupuesto.pdf(c=${pedido.codigo})}">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            Descargar presupuesto (PDF)
+        </a>
     </section>
 
     <section th:replace="~{fragments/chat :: chat('cliente', ${pedido.codigo}, ${pedido.estado.name()},
             @{/seguimiento/{c}/chat/mensajes(c=${pedido.codigo})}, @{/seguimiento/{c}/chat/foto/(c=${pedido.codigo})},
-            @{/seguimiento/{c}/chat/foto(c=${pedido.codigo})}, @{/seguimiento/{c}/chat/aceptar(c=${pedido.codigo})}, '')}"></section>
+            @{/seguimiento/{c}/chat/foto(c=${pedido.codigo})}, @{/seguimiento/{c}/chat/aceptar(c=${pedido.codigo})}, '', @{/seguimiento/{c}/presupuesto.pdf(c=${pedido.codigo})})}"></section>
 
     <a class="boton boton--bloque boton--separado" target="_blank" rel="noopener"
        th:if="${herreria != null and herreria.telefonoWhatsapp != null}"

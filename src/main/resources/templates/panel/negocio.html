@@ -29,9 +29,9 @@
                 <span class="error" th:if="${#fields.hasErrors('zonaTrabajo')}" th:errors="*{zonaTrabajo}"></span>
             </div>
             <div class="campo">
-                <label for="logo">Logo (JPG, PNG o WebP, hasta 1 MB)</label>
+                <label for="logo">Logo (JPG o PNG, hasta 1 MB). Se usa en el PDF del presupuesto</label>
                 <img th:if="${negocioForm.tieneLogo}" th:src="@{/logo}" alt="Logo actual" class="logo-actual">
-                <input type="file" id="logo" name="logo" accept="image/jpeg,image/png,image/webp">
+                <input type="file" id="logo" name="logo" accept="image/jpeg,image/png">
                 <label class="check" th:if="${negocioForm.tieneLogo}">
                     <input type="checkbox" th:field="*{quitarLogo}"> Quitar el logo actual
                 </label>

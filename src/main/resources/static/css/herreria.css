@@ -485,3 +485,5 @@ input[type=file]::file-selector-button {
 .chat__adjuntar { padding: 0 .75rem; cursor: pointer; }
 .chat #chat-error:empty { display: none; }
 .form-precio[hidden] { display: none; }
+.tarjeta__pdf { align-self: flex-start; text-decoration: none; }
+.tarjeta__pdf[hidden] { display: none; }

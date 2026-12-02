@@ -91,7 +91,10 @@
         lista.querySelectorAll('.msg--tarjeta').forEach((tarjeta) => {
             const acciones = tarjeta.querySelector('.tarjeta__acciones');
             const pie = tarjeta.querySelector('.tarjeta__estado');
+            const pdf = tarjeta.querySelector('.tarjeta__pdf');
             acciones.hidden = true;
+            // el PDF refleja el presupuesto vigente: solo lo ofrece la tarjeta más reciente
+            if (pdf) pdf.hidden = !(tarjeta === ultimaTarjeta && ['PRESUPUESTADO', 'ACEPTADO', 'TERMINADO'].includes(estadoPedido));
             if (tarjeta !== ultimaTarjeta) {
                 pie.textContent = 'Reemplazado por un presupuesto más nuevo';
             } else if (estadoPedido === 'PRESUPUESTADO') {
@@ -127,6 +130,13 @@
             texto.focus();
         });
         acciones.append(aceptar, consultar);
+        if (raiz.dataset.pdfUrl) {
+            const pdf = el('a', 'boton boton--chico tarjeta__pdf', 'Descargar PDF');
+            pdf.href = raiz.dataset.pdfUrl;
+            pdf.target = '_blank';
+            pdf.rel = 'noopener';
+            t.append(pdf);
+        }
         t.append(acciones, el('p', 'tarjeta__estado nota'), el('time', 'msg__hora', hora(m.fecha)));
         return t;
     }
