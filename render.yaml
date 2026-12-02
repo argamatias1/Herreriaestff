@@ -1,0 +1,20 @@
+# Blueprint de Render: "New + → Blueprint" y elegí este repositorio.
+# Las variables marcadas con sync:false las completás vos en el panel de Render (no se guardan en el repo).
+services:
+  - type: web
+    name: herreria-presupuestos
+    runtime: docker            # usa el Dockerfile de la raíz
+    plan: free                 # 512 MB de RAM
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DB_URL            # jdbc:postgresql://<host-de-neon>/<base>?sslmode=require
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASSWORD    # al menos 8 caracteres
+        sync: false

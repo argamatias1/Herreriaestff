@@ -5,15 +5,46 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     hikari:
-      maximum-pool-size: 5     # servidor chico (512 MB) y plan gratuito de Neon
+      maximum-pool-size: 5       # servidor chico (512 MB) y plan gratuito de Neon
+      minimum-idle: 0            # sin conexiones ociosas: así Neon puede suspender la base cuando no hay uso
+      idle-timeout: 60000
+      max-lifetime: 240000       # menor al corte de conexiones inactivas de Neon: nunca se usa una conexión muerta
+      connection-timeout: 30000  # Neon puede tardar unos segundos en "despertar" tras estar suspendida
   flyway:
     locations: classpath:db/migration                     # sin datos de ejemplo: arranca vacía
   thymeleaf:
     cache: true
+  web:
+    resources:
+      chain:
+        strategy:
+          content:
+            enabled: true        # css/js con hash en la URL (herreria-ab12cd.css): se pueden cachear sin riesgo
+            paths: /**
+      cache:
+        cachecontrol:
+          max-age: 365d
+          cache-public: true
 
 server:
+  tomcat:
+    threads:
+      max: 40                    # por defecto son 200: cada hilo consume memoria y acá sobran
+  compression:
+    enabled: true                # HTML, CSS, JS y JSON viajan comprimidos (clientes con datos móviles)
+    min-response-size: 1KB
   servlet:
     session:
       cookie:
-        secure: true           # Render sirve todo por https
+        secure: true             # Render sirve todo por https
         http-only: true
+
+management:
+  endpoint:
+    health:
+      show-details: never        # el endpoint de salud es público: solo dice UP o DOWN
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web.socket: WARN
