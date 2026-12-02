@@ -33,7 +33,10 @@
         <li th:each="p : ${pedidos}">
             <a class="tarjeta pedido-card" th:href="@{/panel/pedidos/{id}(id=${p.id})}">
                 <div class="pedido-card__fila">
-                    <strong class="pedido-card__titulo" th:text="${p.productoNombre}">Producto</strong>
+                    <strong class="pedido-card__titulo"><span th:text="${p.productoNombre}">Producto</span>
+                        <span class="badge badge--texto" th:attr="data-no-leidos-pedido=${p.id}"
+                              th:with="n=${noLeidosPorPedido.getOrDefault(p.id, 0L)}"
+                              th:text="${n} + ' sin leer'" th:hidden="${n == 0}">1 sin leer</span></strong>
                     <span class="estado" th:classappend="'estado-' + ${p.estado.cssClass}" th:text="${p.estado.etiqueta}">Nuevo</span>
                 </div>
                 <div class="texto-secundario" th:text="${p.medidas}">2 × 1,5 m</div>

@@ -8,11 +8,15 @@
 
     <div class="encabezado-pedido">
         <h1 class="titulo" th:text="${pedido.productoNombre}">Producto</h1>
-        <span class="estado" th:classappend="'estado-' + ${pedido.estado.cssClass}" th:text="${pedido.estado.etiqueta}">Nuevo</span>
+        <span class="estado" data-estado-chip th:classappend="'estado-' + ${pedido.estado.cssClass}" th:text="${pedido.estado.etiqueta}">Nuevo</span>
     </div>
     <p class="texto-secundario" th:text="'Recibido el ' + ${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy HH:mm')}">Fecha</p>
 
-    <div class="dos-columnas">
+    <section th:replace="~{fragments/chat :: chat('herrero', ${pedido.codigo}, ${pedido.estado.name()},
+            @{/panel/pedidos/{id}/chat/mensajes(id=${pedido.id})}, @{/panel/pedidos/{id}/chat/foto/(id=${pedido.id})},
+            @{/panel/pedidos/{id}/chat/foto(id=${pedido.id})}, '', @{/panel/pedidos/{id}/chat/leer(id=${pedido.id})})}"></section>
+
+    <div class="dos-columnas dos-columnas--separado">
         <div>
             <section class="tarjeta datos">
                 <h2 class="titulo">Cliente</h2>
@@ -73,6 +77,17 @@
                     <button type="submit" class="boton boton--bloque">Guardar precio final</button>
                 </form>
                 <p class="nota" th:if="${pedido.precioFinal != null}" th:text="'Precio final actual: ' + ${@fmt.peso(pedido.precioFinal)}">Final</p>
+
+                <form th:if="${pedido.precioFinal != null and pedido.estado.name() != 'ACEPTADO' and pedido.estado.name() != 'TERMINADO'}"
+                      th:action="@{/panel/pedidos/{id}/presupuesto(id=${pedido.id})}" method="post" class="form-precio" data-oculto-si-aceptado>
+                    <div class="campo">
+                        <label for="nota">Mensaje para el cliente (opcional)</label>
+                        <input type="text" id="nota" name="nota" maxlength="500" placeholder="Ej. Incluye colocación">
+                    </div>
+                    <button type="submit" class="boton boton--primario boton--bloque"
+                            th:text="${pedido.estado.name() == 'PRESUPUESTADO'} ? 'Reenviar presupuesto al chat' : 'Enviar presupuesto al chat'">Enviar presupuesto</button>
+                    <p class="nota">Aparece en el chat del cliente con el total y los botones Aceptar y Consultar.</p>
+                </form>
             </section>
 
             <section class="tarjeta datos" th:if="${pedido.desglose != null}">
@@ -99,6 +114,7 @@
             </section>
         </div>
     </div>
+    <script th:src="@{/js/chat.js}" defer></script>
 </main>
 </body>
 </html>

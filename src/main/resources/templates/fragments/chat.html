@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--/*
+    Chat de un pedido (cliente y herrero). Parámetros:
+    modo: 'cliente' | 'herrero' · codigo: código de seguimiento · estado: nombre del estado actual
+    mensajesUrl / fotoUrl / fotoEnviarUrl / aceptarUrl / leerUrl: endpoints HTTP de cada lado
+*/-->
+<section th:fragment="chat(modo, codigo, estado, mensajesUrl, fotoUrl, fotoEnviarUrl, aceptarUrl, leerUrl)"
+         id="chat" class="chat tarjeta"
+         th:attr="data-modo=${modo}, data-codigo=${codigo}, data-estado=${estado}, data-mensajes-url=${mensajesUrl},
+                  data-foto-url=${fotoUrl}, data-foto-enviar-url=${fotoEnviarUrl}, data-aceptar-url=${aceptarUrl},
+                  data-leer-url=${leerUrl}">
+
+    <!--/* Barra de progreso: Pedido → Visita → Presupuesto → Trabajo → Listo */-->
+    <ol class="progreso" id="progreso" aria-label="Avance del pedido">
+        <li data-paso="1"><span class="progreso__punto"></span><span class="progreso__texto">Pedido</span></li>
+        <li data-paso="2"><span class="progreso__punto"></span><span class="progreso__texto">Visita</span></li>
+        <li data-paso="3"><span class="progreso__punto"></span><span class="progreso__texto">Presupuesto</span></li>
+        <li data-paso="4"><span class="progreso__punto"></span><span class="progreso__texto">Trabajo</span></li>
+        <li data-paso="5"><span class="progreso__punto"></span><span class="progreso__texto">Listo</span></li>
+    </ol>
+    <p class="nota progreso__rechazado" id="progreso-rechazado" hidden>Este pedido fue rechazado.</p>
+
+    <div class="chat__encabezado">
+        <h2 class="titulo" th:text="${modo == 'cliente'} ? 'Chat con el herrero' : 'Chat con el cliente'">Chat</h2>
+        <span class="chat__conexion" id="chat-conexion" data-estado="conectando">Conectando…</span>
+    </div>
+
+    <div class="chat__mensajes" id="chat-mensajes" role="log" aria-live="polite" aria-label="Mensajes"></div>
+    <p class="nota chat__vacio" id="chat-vacio"
+       th:text="${modo == 'cliente'} ? 'Todavía no hay mensajes. Escribinos tu consulta y te respondemos por acá.' : 'Todavía no hay mensajes.'">Sin mensajes</p>
+    <noscript><p class="error">Para usar el chat necesitás activar JavaScript.</p></noscript>
+
+    <div class="chat__rapidas" th:if="${modo == 'cliente'}" aria-label="Preguntas frecuentes">
+        <button type="button" class="chip-rapida" data-rapida="¿Cuánto tarda?">¿Cuánto tarda?</button>
+        <button type="button" class="chip-rapida" data-rapida="¿Se puede pagar en cuotas?">¿Se puede pagar en cuotas?</button>
+        <button type="button" class="chip-rapida" data-rapida="¿Hacen la visita sin costo?">¿Visita sin costo?</button>
+        <button type="button" class="chip-rapida" data-rapida="¿El precio incluye la colocación?">¿Incluye colocación?</button>
+    </div>
+
+    <form id="chat-form" class="chat__form" autocomplete="off">
+        <label class="boton chat__adjuntar" for="chat-foto" title="Enviar una foto" aria-label="Enviar una foto">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+        </label>
+        <input type="file" id="chat-foto" accept="image/jpeg,image/png,image/webp" hidden>
+        <input type="text" id="chat-texto" maxlength="1000" placeholder="Escribí tu mensaje" aria-label="Mensaje">
+        <button type="submit" class="boton boton--primario">Enviar</button>
+    </form>
+    <p class="error" id="chat-error" role="alert"></p>
+</section>
+</body>
+</html>

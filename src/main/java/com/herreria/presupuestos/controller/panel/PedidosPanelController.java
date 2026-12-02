@@ -2,6 +2,7 @@ package com.herreria.presupuestos.controller.panel;
 
 import com.herreria.presupuestos.model.EstadoPedido;
 import com.herreria.presupuestos.model.FotoPedido;
+import com.herreria.presupuestos.service.ChatService;
 import com.herreria.presupuestos.service.PedidoPanelService;
 import com.herreria.presupuestos.service.RecursoNoEncontradoException;
 import com.herreria.presupuestos.service.SetupService;
@@ -24,6 +25,7 @@ public class PedidosPanelController {
 
     private final PedidoPanelService pedidos;
     private final SetupService setup;
+    private final ChatService chat;
 
     @ModelAttribute("seccion")
     String seccion() {
@@ -40,6 +42,7 @@ public class PedidosPanelController {
     public String lista(@RequestParam(required = false) EstadoPedido estado, Model model) {
         model.addAttribute("pedidos", pedidos.listar(estado));
         model.addAttribute("contadores", pedidos.contadores());
+        model.addAttribute("noLeidosPorPedido", chat.noLeidosPorPedido());
         model.addAttribute("filtro", estado);
         model.addAttribute("estados", EstadoPedido.values());
         return "panel/pedidos";
@@ -69,6 +72,17 @@ public class PedidosPanelController {
         try {
             pedidos.fijarPrecioFinal(id, precioFinal);
             ra.addFlashAttribute("ok", "Precio final guardado");
+        } catch (ValidacionException e) {
+            ra.addFlashAttribute("aviso", e.getMessage());
+        }
+        return "redirect:/panel/pedidos/" + id;
+    }
+
+    @PostMapping("/pedidos/{id}/presupuesto")
+    public String enviarPresupuesto(@PathVariable Long id, @RequestParam(required = false) String nota, RedirectAttributes ra) {
+        try {
+            pedidos.enviarPresupuesto(id, nota);
+            ra.addFlashAttribute("ok", "Presupuesto enviado al chat del cliente");
         } catch (ValidacionException e) {
             ra.addFlashAttribute("aviso", e.getMessage());
         }

@@ -8,7 +8,7 @@
 <main class="contenedor">
     <div class="encabezado-pedido">
         <h1 class="titulo" th:text="${pedido.productoNombre}">Producto</h1>
-        <span class="estado" th:classappend="'estado-' + ${pedido.estado.cssClass}" th:text="${pedido.estado.etiqueta}">Nuevo</span>
+        <span class="estado" data-estado-chip th:classappend="'estado-' + ${pedido.estado.cssClass}" th:text="${pedido.estado.etiqueta}">Nuevo</span>
     </div>
     <p class="texto-secundario" th:text="'Pedido de ' + ${pedido.clienteNombre} + ' · ' + ${#temporals.format(pedido.fechaCreacion, 'dd/MM/yyyy')}">Pedido</p>
 
@@ -18,6 +18,17 @@
              th:text="'$ ' + ${#numbers.formatDecimal(pedido.precioFinal != null ? pedido.precioFinal : pedido.precioEstimado, 1, 'POINT', 0, 'COMMA')}">$ 0</div>
         <p class="nota" th:if="${pedido.precioFinal == null}">Valor aproximado. El presupuesto final se confirma después de ver el trabajo.</p>
     </section>
+
+    <section th:replace="~{fragments/chat :: chat('cliente', ${pedido.codigo}, ${pedido.estado.name()},
+            @{/seguimiento/{c}/chat/mensajes(c=${pedido.codigo})}, @{/seguimiento/{c}/chat/foto/(c=${pedido.codigo})},
+            @{/seguimiento/{c}/chat/foto(c=${pedido.codigo})}, @{/seguimiento/{c}/chat/aceptar(c=${pedido.codigo})}, '')}"></section>
+
+    <a class="boton boton--bloque boton--separado" target="_blank" rel="noopener"
+       th:if="${herreria != null and herreria.telefonoWhatsapp != null}"
+       th:href="'https://wa.me/' + ${herreria.telefonoWhatsapp} + '?text=' + ${#uris.escapeQueryParam('Hola, te escribo por mi pedido de ' + pedido.productoNombre + ' (' + pedido.clienteNombre + ')')}">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"/></svg>
+        Prefiero hablar por WhatsApp
+    </a>
 
     <section class="tarjeta datos">
         <h2 class="titulo">Detalle</h2>
@@ -36,6 +47,7 @@
                  th:src="@{/seguimiento/{c}/foto/{f}(c=${pedido.codigo},f=${id})}">
         </div>
     </section>
+    <script th:src="@{/js/chat.js}" defer></script>
 </main>
 </body>
 </html>

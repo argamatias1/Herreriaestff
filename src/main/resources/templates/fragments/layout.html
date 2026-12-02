@@ -8,11 +8,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#16181B">
     <meta name="robots" th:if="${esPanel}" content="noindex, nofollow">
+    <meta name="csrf-token" th:if="${_csrf != null}" th:content="${_csrf.token}">
+    <meta name="csrf-header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
+    <meta name="ws-path" th:if="${esPanel == true or conChat == true}" th:content="@{/ws}">
     <title th:replace="${titulo}">Herrería</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/herreria.css}">
+    <!--/* Cliente STOMP + conexión compartida (se cargan antes que los scripts de cada página) */-->
+    <script th:if="${esPanel == true or conChat == true}" th:src="@{/js/vendor/stomp.umd.min.js}" defer></script>
+    <script th:if="${esPanel == true or conChat == true}" th:src="@{/js/ws.js}" defer></script>
+    <script th:if="${esPanel}" th:src="@{/js/panel-live.js}" defer></script>
 </head>
 <body>
 <header class="topbar">
@@ -27,7 +34,8 @@
         </form>
     </div>
     <nav th:if="${esPanel}" class="panel-nav" aria-label="Secciones del panel">
-        <a th:href="@{/panel/pedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">Pedidos</a>
+        <a th:href="@{/panel/pedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">Pedidos
+            <span class="badge" data-badge-pedidos th:text="${noLeidos}" th:hidden="${noLeidos == 0}" title="Mensajes sin leer">0</span></a>
         <a th:href="@{/panel/productos}" th:classappend="${seccion == 'productos'} ? 'activo'">Productos</a>
         <a th:href="@{/panel/materiales}" th:classappend="${seccion == 'materiales'} ? 'activo'">Materiales</a>
         <a th:href="@{/panel/terminaciones}" th:classappend="${seccion == 'terminaciones'} ? 'activo'">Terminaciones</a>

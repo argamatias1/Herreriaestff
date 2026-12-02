@@ -12,7 +12,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.List;
 
 /** Errores de las APIs JSON, en español. */
-@RestControllerAdvice(assignableTypes = {EstimadoRestController.class, com.herreria.presupuestos.controller.panel.ProductoPreviewController.class})
+@RestControllerAdvice(assignableTypes = {EstimadoRestController.class, ChatClienteRestController.class,
+        com.herreria.presupuestos.controller.panel.ProductoPreviewController.class,
+        com.herreria.presupuestos.controller.panel.ChatPanelRestController.class})
 public class ApiExceptionHandler {
 
     @ExceptionHandler(ValidacionException.class)
@@ -27,6 +29,11 @@ public class ApiExceptionHandler {
                 .toList();
         String mensaje = errores.isEmpty() ? "Revisá los datos ingresados" : errores.get(0).mensaje();
         return ResponseEntity.badRequest().body(new ErrorApi(mensaje, errores));
+    }
+
+    @ExceptionHandler(com.herreria.presupuestos.service.RecursoNoEncontradoException.class)
+    public ResponseEntity<ErrorApi> noEncontrado(com.herreria.presupuestos.service.RecursoNoEncontradoException e) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorApi("No encontrado", List.of()));
     }
 
     /** Producto mal configurado por el herrero (por ejemplo, sin precio): no es culpa del cliente. */

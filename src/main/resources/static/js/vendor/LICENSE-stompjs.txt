@@ -1,0 +1,2 @@
+stomp.umd.min.js es @stomp/stompjs 7.5.0 (https://github.com/stomp-js/stompjs), licencia Apache-2.0.
+Se incluye sin modificar para no necesitar herramientas de build (npm) en el proyecto.

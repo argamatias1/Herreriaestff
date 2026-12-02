@@ -46,6 +46,7 @@ public class SeguimientoController {
     public String seguimiento(@PathVariable String codigo, Model model, HttpServletResponse response) {
         noIndexar(response);
         model.addAttribute("pedido", buscar(codigo));
+        model.addAttribute("conChat", true);       // carga el cliente WebSocket en esta página
         return "seguimiento";
     }
 

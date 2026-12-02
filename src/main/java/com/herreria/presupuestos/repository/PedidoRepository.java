@@ -17,4 +17,6 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
     List<Pedido> findAllByOrderByFechaCreacionDesc();
 
     long countByEstado(EstadoPedido estado);
+
+    boolean existsByCodigoSeguimiento(UUID codigoSeguimiento);
 }

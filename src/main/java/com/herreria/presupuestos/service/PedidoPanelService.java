@@ -14,7 +14,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +29,7 @@ public class PedidoPanelService {
     private final PedidoRepository pedidoRepository;
     private final FotoPedidoRepository fotoRepository;
     private final ObjectMapper objectMapper;
+    private final ChatService chatService;
 
     @Transactional(readOnly = true)
     public List<PedidoResumenDto> listar(EstadoPedido filtro) {
@@ -55,24 +55,43 @@ public class PedidoPanelService {
         return PedidoDetalleDto.desde(p, fotoRepository.idsPorPedido(id), leerDesglose(p));
     }
 
+    /**
+     * Cambia el estado y avisa en el chat. "Presupuestado" siempre va acompañado de la tarjeta con el
+     * total y los botones Aceptar / Consultar, así el cliente nunca queda con un estado sin presupuesto.
+     */
     @Transactional
     public void cambiarEstado(Long id, EstadoPedido nuevo) {
         Pedido p = buscar(id);
-        if (nuevo == EstadoPedido.PRESUPUESTADO && p.getPrecioFinal() == null) {
-            throw new ValidacionException(null, "Cargá el precio final antes de pasar el pedido a \"Presupuestado\"");
+        if (p.getEstado() == nuevo) {
+            return;
         }
-        if (nuevo == EstadoPedido.PRESUPUESTADO && p.getEstado() != EstadoPedido.PRESUPUESTADO) {
-            p.setFechaPresupuesto(LocalDateTime.now());
+        if (nuevo == EstadoPedido.PRESUPUESTADO) {
+            chatService.enviarPresupuesto(id, null);     // valida el precio final y cambia el estado
+            return;
         }
         p.setEstado(nuevo);
+        chatService.registrarCambioEstado(p);
     }
 
+    /** Si el pedido ya estaba presupuestado y el precio cambia, se reenvía la tarjeta con el nuevo total. */
     @Transactional
     public void fijarPrecioFinal(Long id, BigDecimal precio) {
         if (precio == null || precio.signum() <= 0 || precio.compareTo(PRECIO_MAXIMO) >= 0) {
             throw new ValidacionException("precioFinal", "Ingresá un precio válido, mayor a 0");
         }
-        buscar(id).setPrecioFinal(precio.setScale(2, java.math.RoundingMode.HALF_UP));
+        Pedido p = buscar(id);
+        BigDecimal anterior = p.getPrecioFinal();
+        p.setPrecioFinal(precio.setScale(2, java.math.RoundingMode.HALF_UP));
+        boolean cambio = anterior == null || anterior.compareTo(p.getPrecioFinal()) != 0;
+        if (cambio && p.getEstado() == EstadoPedido.PRESUPUESTADO) {
+            chatService.enviarPresupuesto(id, "Actualicé el precio del presupuesto.");
+        }
+    }
+
+    /** Envía (o reenvía) la tarjeta de presupuesto al chat del cliente. */
+    @Transactional
+    public void enviarPresupuesto(Long id, String nota) {
+        chatService.enviarPresupuesto(id, nota);
     }
 
     /** La foto solo se entrega si pertenece al pedido indicado. */
