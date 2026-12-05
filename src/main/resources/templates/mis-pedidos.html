@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Mis pedidos</title></head>
+<body>
+<main class="contenedor">
+    <h1 class="titulo">Mis pedidos</h1>
+    <p class="nota">Acá aparecen los pedidos que hiciste <strong>desde este dispositivo</strong>. Se guardan solo en este navegador: si lo cambiás o borrás los datos de navegación, usá el link de cada pedido.</p>
+
+    <section id="mis-pedidos" th:attr="data-api=@{/api/mis-pedidos}, data-seguimiento=@{/seguimiento/}">
+        <p class="texto-secundario" id="mp-cargando" hidden>Cargando tus pedidos…</p>
+        <p class="error" id="mp-error" role="alert"></p>
+
+        <div class="tarjeta vacio" id="mp-vacio" hidden>
+            <svg class="icono icono--grande" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            <h2 class="titulo">Todavía no hiciste pedidos</h2>
+            <p class="texto-secundario">Cuando pidas un presupuesto, lo vas a ver acá con su estado.</p>
+            <a class="boton boton--primario" th:href="@{/pedir}">Pedir presupuesto</a>
+        </div>
+
+        <ul class="lista-pedidos" id="mp-lista"></ul>
+    </section>
+
+    <section class="tarjeta">
+        <h2 class="titulo">Agregar un pedido con su link</h2>
+        <p class="nota">¿Te pasaron el link de un pedido, o lo hiciste desde otro dispositivo? Pegalo acá para sumarlo a la lista.</p>
+        <form id="mp-form">
+            <div class="campo">
+                <label for="mp-link">Link del pedido</label>
+                <input type="text" id="mp-link" placeholder="https://…/seguimiento/…" autocomplete="off">
+                <span class="error" id="mp-link-error"></span>
+            </div>
+            <button type="submit" class="boton boton--bloque">Agregar a mis pedidos</button>
+        </form>
+    </section>
+
+    <script th:src="@{/js/pedidos-locales.js}" defer></script>
+    <script th:src="@{/js/mis-pedidos.js}" defer></script>
+</main>
+</body>
+</html>

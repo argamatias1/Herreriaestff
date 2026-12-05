@@ -78,7 +78,7 @@ class PrimerIngresoTest {
                 .andExpect(status().is3xxRedirection());
 
         // Completo: ya no redirige a configuración y la barra de pasos desaparece
-        mvc.perform(get("/panel")).andExpect(redirectedUrl("/panel/pedidos"));
+        mvc.perform(get("/panel")).andExpect(redirectedUrl("/panel/resumen"));
         mvc.perform(get("/panel/pedidos")).andExpect(content().string(org.hamcrest.Matchers.not(containsString("Primer ingreso"))));
 
         // El catálogo del cliente ahora se arma solo con lo que cargó el herrero

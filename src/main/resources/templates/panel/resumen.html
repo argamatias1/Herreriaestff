@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Resumen</title></head>
+<body>
+<main class="contenedor contenedor--panel">
+    <h1 class="titulo">Resumen</h1>
+    <p class="texto-secundario">Cómo viene el negocio, de un vistazo.</p>
+
+    <!--/* Cosas que piden atención */-->
+    <div class="alertas" th:if="${r.sinLeer > 0 or r.materialesDesactualizados > 0 or r.porEstado.get(estados[0]) > 0}">
+        <a class="alerta-item" th:if="${r.porEstado.get(estados[0]) > 0}" th:href="@{/panel/pedidos(estado='NUEVO')}">
+            <strong th:text="${r.porEstado.get(estados[0])}">1</strong>
+            <span th:text="${r.porEstado.get(estados[0]) == 1} ? 'pedido nuevo para revisar' : 'pedidos nuevos para revisar'">pedidos nuevos</span>
+        </a>
+        <a class="alerta-item" th:if="${r.sinLeer > 0}" th:href="@{/panel/pedidos}">
+            <strong th:text="${r.sinLeer}">1</strong>
+            <span th:text="${r.sinLeer == 1} ? 'mensaje sin leer' : 'mensajes sin leer'">mensajes sin leer</span>
+        </a>
+        <a class="alerta-item" th:if="${r.materialesDesactualizados > 0}" th:href="@{/panel/materiales}">
+            <strong th:text="${r.materialesDesactualizados}">2</strong>
+            <span th:text="${r.materialesDesactualizados == 1} ? 'precio de material sin actualizar hace más de 30 días' : 'precios de materiales sin actualizar hace más de 30 días'">precios</span>
+        </a>
+    </div>
+
+    <!--/* Plata */-->
+    <div class="kpis">
+        <section class="tarjeta kpi">
+            <span class="kpi__etiqueta">Vendido (aceptado y terminado)</span>
+            <span class="kpi__valor" th:text="${@fmt.peso(r.ingresosConfirmados)}">$ 0</span>
+            <span class="nota" th:text="'Este mes: ' + ${@fmt.peso(r.ingresosConfirmadosMes)}">Este mes</span>
+        </section>
+        <section class="tarjeta kpi">
+            <span class="kpi__etiqueta">En negociación (presupuestado)</span>
+            <span class="kpi__valor" th:text="${@fmt.peso(r.enNegociacion)}">$ 0</span>
+            <span class="nota">Presupuestos enviados que el cliente todavía no respondió</span>
+        </section>
+        <section class="tarjeta kpi">
+            <span class="kpi__etiqueta">Presupuestos aceptados</span>
+            <span class="kpi__valor" th:text="${r.tasaAceptacion != null} ? ${r.tasaAceptacion} + ' %' : '—'">—</span>
+            <span class="nota">Del total de presupuestos que ya enviaste</span>
+        </section>
+        <section class="tarjeta kpi">
+            <span class="kpi__etiqueta">Pedidos en total</span>
+            <span class="kpi__valor" th:text="${r.totalPedidos}">0</span>
+            <span class="nota" th:text="${r.productosActivos} + ' trabajos activos en el catálogo'">Catálogo</span>
+        </section>
+    </div>
+
+    <div class="dos-columnas">
+        <section class="tarjeta">
+            <h2 class="titulo">Pedidos por estado</h2>
+            <p class="nota" th:if="${r.totalPedidos == 0}">Todavía no hay pedidos.</p>
+            <ul class="barras" th:unless="${r.totalPedidos == 0}">
+                <li th:each="e : ${estados}">
+                    <a th:href="@{/panel/pedidos(estado=${e})}">
+                        <span class="barras__etiqueta" th:text="${e.etiqueta}">Nuevo</span>
+                        <span class="barras__pista"><span class="barras__barra" th:classappend="'estado-' + ${e.cssClass}"
+                                                         th:style="'width:' + ${r.porEstado.get(e) * 100 / r.totalPedidos} + '%'"></span></span>
+                        <span class="barras__valor" th:text="${r.porEstado.get(e)}">0</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <section class="tarjeta">
+            <h2 class="titulo">Lo que más se pide</h2>
+            <p class="nota" th:if="${#lists.isEmpty(r.masPedidos)}">Todavía no hay datos.</p>
+            <ol class="ranking" th:unless="${#lists.isEmpty(r.masPedidos)}">
+                <li th:each="t : ${r.masPedidos}">
+                    <span th:text="${t.nombre}">Portón</span>
+                    <strong th:text="${t.cantidad} + (${t.cantidad == 1} ? ' pedido' : ' pedidos')">1 pedido</strong>
+                </li>
+            </ol>
+        </section>
+    </div>
+
+    <section class="resumen-ultimos">
+        <div class="barra-titulo">
+            <h2 class="titulo">Últimos pedidos</h2>
+            <a class="boton boton--chico" th:href="@{/panel/pedidos}">Ver todos</a>
+        </div>
+        <p class="texto-secundario" th:if="${#lists.isEmpty(r.ultimos)}">Todavía no recibiste pedidos. Compartí el link de la tienda para empezar.</p>
+        <ul class="lista-pedidos">
+            <li th:each="p : ${r.ultimos}">
+                <a class="tarjeta pedido-card" th:href="@{/panel/pedidos/{id}(id=${p.id})}">
+                    <div class="pedido-card__fila">
+                        <strong class="pedido-card__titulo" th:text="${p.productoNombre}">Producto</strong>
+                        <span class="estado" th:classappend="'estado-' + ${p.estado.cssClass}" th:text="${p.estado.etiqueta}">Nuevo</span>
+                    </div>
+                    <div class="pedido-card__fila">
+                        <span th:text="${p.clienteNombre} + (${p.zona != null} ? ' · ' + ${p.zona} : '')">Cliente</span>
+                        <span class="pedido-card__precio" th:text="${@fmt.peso(p.precioFinal != null ? p.precioFinal : p.precioEstimado)}">$ 0</span>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="tarjeta">
+        <h2 class="titulo">Atajos</h2>
+        <div class="atajos">
+            <a class="boton" th:href="@{/panel/productos/nuevo}">Nuevo producto</a>
+            <a class="boton" th:href="@{/panel/materiales/nuevo}">Nuevo material</a>
+            <a class="boton" th:href="@{/panel/precios}">Subir precios</a>
+            <a class="boton" th:href="@{/}">Ver la tienda (modo comprador)</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

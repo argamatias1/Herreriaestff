@@ -63,7 +63,7 @@ class PresupuestoPdfGeneradorTest {
 
         assertThat(new String(pdf, 0, 5, StandardCharsets.ISO_8859_1)).isEqualTo("%PDF-");
         String t = texto(pdf);
-        assertThat(t).contains("Herrería Don Ramón").contains("Zona Oeste y CABA").contains("5491155550000")
+        assertThat(t).contains("Herrería Don Ramón").contains("Trabajamos en Zona Oeste y CABA").contains("5491155550000")
                 .contains("PRESUPUESTO").contains("N.º 000123").contains("02/12/2026")
                 .contains("Laura Díaz").contains("11 4444-1111").contains("Morón")
                 .contains("Portón corredizo").contains("2 × 3 m").contains("Pintura sintética")

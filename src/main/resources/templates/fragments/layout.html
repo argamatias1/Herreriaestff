@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/herreria.css}">
+    <script th:src="@{/js/navegacion.js}" defer></script>
     <!--/* Cliente STOMP + conexión compartida (se cargan antes que los scripts de cada página) */-->
     <script th:if="${esPanel == true or conChat == true}" th:src="@{/js/vendor/stomp.umd.min.js}" defer></script>
     <script th:if="${esPanel == true or conChat == true}" th:src="@{/js/ws.js}" defer></script>
@@ -24,16 +25,26 @@
 <body>
 <header class="topbar">
     <div class="topbar__inner" th:classappend="${esPanel} ? 'topbar__inner--panel'">
-        <a class="marca" th:href="${esPanel} ? @{/panel} : @{/}">
+        <!--/* Volver: aparece en todas las pantallas menos en la de inicio (lo maneja navegacion.js) */-->
+        <button type="button" class="volver" id="btn-volver" hidden aria-label="Volver"
+                th:attr="data-inicio=${esPanel} ? @{/panel/resumen} : @{/}">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <a class="marca" th:href="${esPanel} ? @{/panel/resumen} : @{/}">
             <img th:if="${herreria != null and herreria.tieneLogo}" class="marca__logo" th:src="@{/logo}" alt="">
             <svg th:unless="${herreria != null and herreria.tieneLogo}" class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 1-8 8H5v-4l8-8 1-3z"/><path d="M4 21h7"/></svg>
             <span class="titulo" th:text="${herreria != null} ? ${herreria.nombre} : 'Herrería'">Herrería</span>
         </a>
+        <button th:unless="${esPanel}" type="button" class="menu-boton" id="btn-menu" aria-label="Abrir el menú"
+                aria-expanded="false" aria-controls="menu-publico">
+            <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
         <form th:if="${esPanel}" th:action="@{/panel/logout}" method="post" class="topbar__salir">
             <button type="submit" class="boton boton--chico">Salir</button>
         </form>
     </div>
     <nav th:if="${esPanel}" class="panel-nav" aria-label="Secciones del panel">
+        <a th:href="@{/panel/resumen}" th:classappend="${seccion == 'resumen'} ? 'activo'">Resumen</a>
         <a th:href="@{/panel/pedidos}" th:classappend="${seccion == 'pedidos'} ? 'activo'">Pedidos
             <span class="badge" data-badge-pedidos th:text="${noLeidos}" th:hidden="${noLeidos == 0}" title="Mensajes sin leer">0</span></a>
         <a th:href="@{/panel/productos}" th:classappend="${seccion == 'productos'} ? 'activo'">Productos</a>
@@ -41,8 +52,39 @@
         <a th:href="@{/panel/terminaciones}" th:classappend="${seccion == 'terminaciones'} ? 'activo'">Terminaciones</a>
         <a th:href="@{/panel/precios}" th:classappend="${seccion == 'precios'} ? 'activo'">Precios</a>
         <a th:href="@{/panel/negocio}" th:classappend="${seccion == 'negocio'} ? 'activo'">Mi herrería</a>
+        <!--/* Cambio de modo: del panel de vendedor a la tienda, sin cerrar la sesión */-->
+        <a th:href="@{/}" class="panel-nav__modo" title="Ver la tienda como la ve un comprador">Modo comprador</a>
     </nav>
 </header>
+
+<!--/* Menú del comprador (cajón lateral) + cambio de modo Comprador / Vendedor */-->
+<div th:unless="${esPanel}" id="menu-publico" class="menu" hidden>
+    <div class="menu__fondo" data-cerrar></div>
+    <nav class="menu__panel" aria-label="Menú principal">
+        <div class="menu__cabecera">
+            <span class="titulo">Menú</span>
+            <button type="button" class="menu-boton" data-cerrar aria-label="Cerrar el menú">
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+        <div class="modo" role="group" aria-label="Cambiar de modo">
+            <span class="modo__etiqueta">Estás usando la app como</span>
+            <div class="modo__opciones">
+                <span class="modo__op modo__op--activa" aria-current="true">Comprador</span>
+                <a class="modo__op" th:href="@{/panel}" th:text="${esHerrero} ? 'Vendedor' : 'Vendedor (ingresar)'">Vendedor</a>
+            </div>
+            <span class="nota" th:text="${esHerrero} ? 'Ya iniciaste sesión: pasás al panel sin volver a ingresar.' : 'Si sos el herrero, ingresá con tu usuario y contraseña.'">Nota</span>
+        </div>
+        <ul class="menu__links">
+            <li><a th:href="@{/}">Inicio</a></li>
+            <li><a th:href="@{/pedir}">Pedir presupuesto</a></li>
+            <li><a th:href="@{/mis-pedidos}">Mis pedidos</a></li>
+            <li><a th:href="@{/como-funciona}">Cómo funciona</a></li>
+            <li><a th:href="@{/preguntas}">Preguntas frecuentes</a></li>
+            <li><a th:href="@{/contacto}">Contacto</a></li>
+        </ul>
+    </nav>
+</div>
 
 <!--/* Primer ingreso guiado: barra de pasos mientras falte configurar algo */-->
 <div th:if="${pasosSetup != null}" class="contenedor contenedor--panel contenedor--aviso">
@@ -75,6 +117,11 @@
 <footer class="pie">
     <p th:if="${herreria != null and herreria.zonaTrabajo != null and esPanel == null}"
        th:text="'Trabajamos en ' + ${herreria.zonaTrabajo}">Zona</p>
+    <p th:unless="${esPanel}" class="pie__links">
+        <a th:href="@{/como-funciona}">Cómo funciona</a> ·
+        <a th:href="@{/preguntas}">Preguntas</a> ·
+        <a th:href="@{/contacto}">Contacto</a>
+    </p>
 </footer>
 </body>
 </html>

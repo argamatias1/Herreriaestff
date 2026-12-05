@@ -14,10 +14,15 @@ Proyecto de portafolio hecho con **Java 21 + Spring Boot 3**, pensado para el ce
 **Para el cliente** (sin crear cuenta):
 - Elige el tipo de trabajo, carga las medidas y la terminación y ve el **estimado en vivo**, con desglose (materiales, mano de obra, terminación).
 - Sube hasta 3 fotos y envía el pedido. Recibe un **link de seguimiento** secreto (copiable o por WhatsApp).
+- **Mis pedidos**: los pedidos hechos desde el dispositivo quedan guardados en él (solo en ese navegador) y se ven con su estado actual; también se puede sumar un pedido pegando su link.
+- Menú con **Cómo funciona**, **Preguntas frecuentes** y **Contacto** (WhatsApp, zona de trabajo, validez y condiciones de pago), y un **botón de volver** en todas las pantallas.
 - Desde ese link ve el estado del pedido en una barra de progreso, **chatea en tiempo real** (texto y fotos, con respuestas rápidas), descarga el **presupuesto en PDF** y lo **acepta** con un botón.
+
+**Vendedor y comprador desde el mismo dispositivo:** el menú tiene un selector de modo. Un herrero con la sesión abierta pasa de la tienda al panel (y de vuelta) sin volver a ingresar, y puede hacer pedidos como comprador con la misma sesión.
 
 **Para el herrero** (con usuario y contraseña):
 - **Primer ingreso guiado**: carga los datos del negocio, materiales, terminaciones y sus primeros productos paso a paso. Los productos y precios no están en el código: los edita él.
+- **Resumen**: lo vendido (total y del mes), lo que está en negociación, el porcentaje de presupuestos aceptados, los pedidos por estado, lo que más se pide y avisos de lo que requiere atención.
 - **Pedidos**: contadores, filtros por estado, detalle con fotos, cambio de estado, precio final, chat con indicador de mensajes sin leer y el cálculo completo (costo y margen).
 - **Productos**: precio simple (por m², metro, escalón o unidad) o **por materiales** (lista de materiales + mano de obra), con una **vista previa** del precio mientras edita. Duplicar, activar/desactivar, reordenar y fotos de ejemplo.
 - **Materiales y precios**: marca en amarillo los precios con más de 30 días, **aumento masivo** en dos pasos (vista previa y confirmación) e **historial** de cambios. Los pedidos ya enviados conservan los precios con que se calcularon.
@@ -37,6 +42,10 @@ Proyecto de portafolio hecho con **Java 21 + Spring Boot 3**, pensado para el ce
 | Materiales | Presupuesto en PDF |
 |---|---|
 | ![Materiales](docs/capturas/07-panel-materiales.png) | ![PDF](docs/capturas/08-presupuesto-pdf.png) |
+
+| Menú y cambio de modo | Resumen del vendedor |
+|---|---|
+| ![Menú](docs/capturas/09-menu-modo.png) | ![Resumen](docs/capturas/10-panel-resumen.png) |
 
 ## Tecnologías
 

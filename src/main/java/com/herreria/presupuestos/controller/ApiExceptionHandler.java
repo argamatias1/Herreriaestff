@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.List;
 
 /** Errores de las APIs JSON, en español. */
-@RestControllerAdvice(assignableTypes = {EstimadoRestController.class, ChatClienteRestController.class,
+@RestControllerAdvice(assignableTypes = {EstimadoRestController.class, ChatClienteRestController.class, MisPedidosApiController.class,
         com.herreria.presupuestos.controller.panel.ProductoPreviewController.class,
         com.herreria.presupuestos.controller.panel.ChatPanelRestController.class})
 public class ApiExceptionHandler {

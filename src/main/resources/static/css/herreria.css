@@ -490,3 +490,115 @@ input[type=file]::file-selector-button {
 
 /* Honeypot del formulario de pedido: fuera de la pantalla (no se usa display:none, que algunos bots detectan) */
 .trampa { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* =========================================================
+   Navegación: volver, menú del comprador, cambio de modo
+   ========================================================= */
+.volver, .menu-boton {
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: var(--radio); border: 1px solid var(--borde);
+    background: var(--tarjeta-2); color: var(--texto); cursor: pointer; padding: 0;
+}
+.volver[hidden] { display: none; }
+.volver:hover, .menu-boton:hover { border-color: var(--acento); }
+.volver:focus-visible, .menu-boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.topbar__inner { gap: .6rem; }
+.marca { flex: 1; min-width: 0; }
+.marca .titulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.menu { position: fixed; inset: 0; z-index: 30; display: flex; justify-content: flex-end; }
+.menu[hidden] { display: none; }
+.menu__fondo { position: absolute; inset: 0; background: #000A; }
+.menu__panel {
+    position: relative; width: min(86vw, 340px); height: 100%; overflow-y: auto;
+    background: var(--tarjeta); border-left: 1px solid var(--borde); padding: 1rem; display: flex; flex-direction: column; gap: 1rem;
+}
+.menu__cabecera { display: flex; justify-content: space-between; align-items: center; }
+.menu__cabecera .titulo { margin: 0; }
+.menu__links { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.menu__links a {
+    display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 .9rem;
+    border-radius: var(--radio); color: var(--texto); text-decoration: none; font-weight: 500;
+    background: var(--tarjeta-2); border: 1px solid transparent;
+}
+.menu__links a::after { content: '›'; color: var(--texto-2); font-size: 1.3rem; }
+.menu__links a:hover { border-color: var(--acento); }
+body.con-menu { overflow: hidden; }
+
+.modo { background: var(--tarjeta-2); border: 1px solid var(--borde); border-radius: var(--radio-grande); padding: .75rem; display: grid; gap: .5rem; }
+.modo__etiqueta { font-size: .75rem; color: var(--texto-2); text-transform: uppercase; letter-spacing: .06em; }
+.modo__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.modo__op {
+    display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 0 .5rem;
+    border-radius: var(--radio); border: 1px solid var(--borde); color: var(--texto); text-decoration: none; font-weight: 600; font-size: .9rem;
+}
+.modo__op--activa { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+a.modo__op:hover { border-color: var(--acento); }
+
+.panel-nav__modo { margin-left: auto; border: 1px solid var(--acento); color: var(--acento) !important; }
+.pie__links a { color: var(--texto-2); }
+
+/* =========================================================
+   Pantallas nuevas del comprador
+   ========================================================= */
+.pasos { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .6rem; }
+.pasos .tarjeta { display: flex; gap: .9rem; align-items: flex-start; }
+.pasos .titulo { font-size: 1.25rem; margin-bottom: .2rem; }
+.pasos p { margin: 0; font-size: .92rem; }
+.pasos .paso-numero { margin-top: .15rem; }
+
+.faq { display: grid; gap: .6rem; margin: 1rem 0; }
+.faq details { padding: 0; }
+.faq summary {
+    list-style: none; cursor: pointer; padding: 1rem; min-height: 48px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; color: var(--acento); font-size: 1.5rem; line-height: 1; }
+.faq details[open] summary::after { content: '–'; }
+.faq details p { margin: 0; padding: 0 1rem 1rem; color: var(--texto-2); }
+
+.atajos-inicio { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.atajos-inicio a { display: flex; flex-direction: column; gap: .25rem; height: 100%; text-decoration: none; color: var(--texto); }
+.atajos-inicio a:hover { border-color: var(--acento); }
+.atajos-inicio .texto-secundario { font-size: .8rem; }
+
+.mp-acciones { display: flex; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+#mis-pedidos { margin: 1rem 0; }
+.boton--separado { margin: .75rem 0; }
+
+/* =========================================================
+   Resumen del vendedor
+   ========================================================= */
+.alertas { display: grid; gap: .5rem; margin: 1rem 0; }
+.alerta-item {
+    display: flex; align-items: center; gap: .75rem; padding: .7rem 1rem; text-decoration: none; color: var(--texto);
+    background: var(--presupuestado-bg); border: 1px solid var(--presupuestado-fg); border-radius: var(--radio);
+}
+.alerta-item strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; line-height: 1; color: var(--presupuestado-fg); }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 1rem 0; }
+@media (min-width: 800px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+.kpi { display: flex; flex-direction: column; gap: .2rem; }
+.kpi__etiqueta { font-size: .72rem; color: var(--texto-2); text-transform: uppercase; letter-spacing: .06em; }
+.kpi__valor { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.05; color: var(--acento); overflow-wrap: anywhere; }
+.kpi .nota { margin: 0; }
+
+.barras { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
+.barras a { display: grid; grid-template-columns: 7.5rem 1fr 2rem; gap: .6rem; align-items: center; color: var(--texto); text-decoration: none; font-size: .85rem; }
+.barras__pista { height: 12px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
+.barras__barra { display: block; height: 100%; min-width: 2px; border-radius: 999px; background: var(--acento); }
+.barras__barra.estado-nuevo { background: var(--nuevo-fg); }
+.barras__barra.estado-por-visitar { background: var(--por-visitar-fg); }
+.barras__barra.estado-presupuestado { background: var(--presupuestado-fg); }
+.barras__barra.estado-aceptado { background: var(--aceptado-fg); }
+.barras__barra.estado-terminado { background: var(--terminado-fg); }
+.barras__barra.estado-rechazado { background: var(--rechazado-fg); }
+.barras__valor { text-align: right; font-weight: 600; }
+.ranking { list-style: none; counter-reset: puesto; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
+.ranking li { counter-increment: puesto; display: flex; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--borde); }
+.ranking li::before { content: counter(puesto); color: var(--acento); font-weight: 800; width: 1.4rem; }
+.ranking li span { flex: 1; }
+.resumen-ultimos { margin: 1rem 0; }
+.atajos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dos-columnas { margin-bottom: .75rem; }
+.kpis > .tarjeta, .dos-columnas > .tarjeta, .dos-columnas > div > .tarjeta { margin-top: 0; }   /* las tarjetas de una grilla no heredan el margen de las apiladas */

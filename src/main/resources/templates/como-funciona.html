@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Cómo funciona</title></head>
+<body>
+<main class="contenedor">
+    <h1 class="titulo">Cómo funciona</h1>
+    <p class="texto-secundario">Pedir un presupuesto lleva un par de minutos y no hace falta crear una cuenta.</p>
+
+    <ol class="pasos">
+        <li class="tarjeta">
+            <span class="paso-numero">1</span>
+            <div>
+                <h2 class="titulo">Elegí el trabajo</h2>
+                <p class="texto-secundario">Portón, reja, escalera, baranda… Elegí lo que necesitás del catálogo.</p>
+            </div>
+        </li>
+        <li class="tarjeta">
+            <span class="paso-numero">2</span>
+            <div>
+                <h2 class="titulo">Cargá las medidas</h2>
+                <p class="texto-secundario">Ancho y alto (o el largo, o la cantidad, según el trabajo) y la terminación que quieras. Mientras escribís, ves cuánto sale.</p>
+            </div>
+        </li>
+        <li class="tarjeta">
+            <span class="paso-numero">3</span>
+            <div>
+                <h2 class="titulo">Mandá tu pedido</h2>
+                <p class="texto-secundario">Podés sumar hasta 3 fotos del lugar. Te damos un link para seguir tu pedido: guardalo o compartilo por WhatsApp.</p>
+            </div>
+        </li>
+        <li class="tarjeta">
+            <span class="paso-numero">4</span>
+            <div>
+                <h2 class="titulo">Charlá y aceptá</h2>
+                <p class="texto-secundario">Hablás directo con el herrero en el chat. Cuando te manda el presupuesto final, lo ves en PDF y lo aceptás con un botón.</p>
+            </div>
+        </li>
+    </ol>
+
+    <a class="boton boton--primario boton--bloque" th:href="@{/pedir}">Pedir presupuesto</a>
+    <a class="boton boton--bloque boton--separado" th:href="@{/preguntas}">Ver preguntas frecuentes</a>
+</main>
+</body>
+</html>

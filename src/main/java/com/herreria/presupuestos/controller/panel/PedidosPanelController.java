@@ -32,10 +32,10 @@ public class PedidosPanelController {
         return "pedidos";
     }
 
-    /** Entrada al panel: si falta configurar algo, lleva al primer paso pendiente; si no, a los pedidos. */
+    /** Entrada al panel: si falta configurar algo, lleva al primer paso pendiente; si no, al resumen del negocio. */
     @GetMapping({"", "/"})
     public String raiz() {
-        return setup.primerPendiente().map(p -> "redirect:" + p.url()).orElse("redirect:/panel/pedidos");
+        return setup.primerPendiente().map(p -> "redirect:" + p.url()).orElse("redirect:/panel/resumen");
     }
 
     @GetMapping("/pedidos")

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Preguntas frecuentes</title></head>
+<body>
+<main class="contenedor">
+    <h1 class="titulo">Preguntas frecuentes</h1>
+
+    <div class="faq">
+        <details class="tarjeta">
+            <summary>¿Cómo se calcula el precio?</summary>
+            <p>Según el trabajo, las medidas que cargues y la terminación elegida. El sistema usa los precios de los materiales y la mano de obra del herrero, así que el estimado se actualiza al instante.</p>
+        </details>
+        <details class="tarjeta">
+            <summary>¿El estimado es el precio final?</summary>
+            <p>No: es un valor aproximado. El precio final lo confirma el herrero después de ver el trabajo, y te lo manda como presupuesto en el chat, con un PDF.</p>
+        </details>
+        <details class="tarjeta">
+            <summary>¿Necesito crear una cuenta?</summary>
+            <p>No. Al enviar tu pedido recibís un link de seguimiento: con ese link ves el estado, chateás y descargás el presupuesto. Los pedidos que hagas desde este dispositivo quedan en <a th:href="@{/mis-pedidos}">Mis pedidos</a>.</p>
+        </details>
+        <details class="tarjeta">
+            <summary>Perdí el link de mi pedido, ¿qué hago?</summary>
+            <p>Si lo hiciste desde este mismo dispositivo, entrá a <a th:href="@{/mis-pedidos}">Mis pedidos</a>. Si no, escribinos
+                <span th:if="${herreria != null and herreria.telefonoWhatsapp != null}">por <a th:href="@{/contacto}">WhatsApp</a></span><span th:unless="${herreria != null and herreria.telefonoWhatsapp != null}">por la pantalla de <a th:href="@{/contacto}">Contacto</a></span> y te ayudamos.</p>
+        </details>
+        <details class="tarjeta">
+            <summary>¿Puedo mandar fotos?</summary>
+            <p>Sí: hasta 3 fotos de 2 MB al hacer el pedido (JPG, PNG o WebP), y más fotos después, por el chat.</p>
+        </details>
+        <details class="tarjeta" th:if="${herreria != null and herreria.diasValidezPresupuesto != null}">
+            <summary>¿Cuánto dura un presupuesto?</summary>
+            <p th:text="'Cada presupuesto es válido por ' + ${herreria.diasValidezPresupuesto} + ' días desde que el herrero te lo envía. La fecha de vencimiento figura en el PDF.'">Validez</p>
+        </details>
+        <details class="tarjeta" th:if="${herreria != null and herreria.condicionesPago != null}">
+            <summary>¿Cómo se paga?</summary>
+            <p th:text="${herreria.condicionesPago}">Condiciones de pago</p>
+        </details>
+        <details class="tarjeta" th:if="${herreria != null and herreria.zonaTrabajo != null}">
+            <summary>¿Trabajan en mi zona?</summary>
+            <p th:text="'Trabajamos en ' + ${herreria.zonaTrabajo} + '.'">Zona</p>
+        </details>
+    </div>
+
+    <p class="texto-secundario">¿No encontraste lo que buscabas?</p>
+    <a class="boton boton--bloque" th:href="@{/contacto}">Ir a Contacto</a>
+</main>
+</body>
+</html>

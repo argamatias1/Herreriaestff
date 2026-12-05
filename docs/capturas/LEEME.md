@@ -13,6 +13,8 @@ mensajes sin leer y materiales desactualizados):
 | `06-panel-producto.png` | Edición de un producto con la vista previa de precio |
 | `07-panel-materiales.png` | Tabla de materiales con los precios desactualizados en amarillo |
 | `08-presupuesto-pdf.png` | El PDF del presupuesto (el archivo real está en `presupuesto-demo.pdf`) |
+| `09-menu-modo.png` | Menú del comprador con el cambio de modo Comprador / Vendedor |
+| `10-panel-resumen.png` | Resumen del vendedor: ventas, pedidos por estado y lo que más se pide |
 
 ## Regenerarlas
 

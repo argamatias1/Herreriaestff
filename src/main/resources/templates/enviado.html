@@ -25,7 +25,12 @@
             Enviármelo por WhatsApp
         </a>
         <a class="boton boton--bloque" th:href="@{/seguimiento/{c}(c=${pedido.codigo})}">Ver mi pedido</a>
+        <a class="boton boton--bloque" th:href="@{/mis-pedidos}">Ver todos mis pedidos</a>
+        <p class="nota">Este pedido quedó guardado en <strong>Mis pedidos</strong>, en este dispositivo.</p>
+        <div id="datos-pedido" hidden th:attr="data-codigo=${pedido.codigo}, data-producto=${pedido.productoNombre}"></div>
     </section>
+    <script th:src="@{/js/pedidos-locales.js}" defer></script>
+    <script th:src="@{/js/guardar-pedido.js}" defer></script>
     <script th:src="@{/js/confirmacion.js}" defer></script>
 </main>
 </body>

@@ -52,6 +52,9 @@
                  th:src="@{/seguimiento/{c}/foto/{f}(c=${pedido.codigo},f=${id})}">
         </div>
     </section>
+    <div id="datos-pedido" hidden th:attr="data-codigo=${pedido.codigo}, data-producto=${pedido.productoNombre}"></div>
+    <script th:src="@{/js/pedidos-locales.js}" defer></script>
+    <script th:src="@{/js/guardar-pedido.js}" defer></script>
     <script th:src="@{/js/chat.js}" defer></script>
 </main>
 </body>

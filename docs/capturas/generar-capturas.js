@@ -67,7 +67,7 @@ async function pedir(contexto, { producto, medidas, terminacion, nombre, telefon
   await h.fill('#username', USER);
   await h.fill('#password', PASS);
   await h.click('button[type=submit]');
-  await h.waitForURL('**/panel/pedidos');
+  await h.waitForURL('**/panel/resumen');
   await h.goto(`${BASE}/panel/negocio`);
   await h.setInputFiles('#logo', LOGO);
   await h.click('button:has-text("Guardar")');
@@ -171,6 +171,11 @@ async function pedir(contexto, { producto, medidas, terminacion, nombre, telefon
   await c.evaluate(() => { document.querySelector('#fotos').closest('.campo').style.display = 'none'; });
   await foto(c, '02-pedido-estimado.png');
 
+  // 09 · menú del comprador con el cambio de modo
+  await c.goto(`${BASE}/`);
+  await c.click('#btn-menu');
+  await foto(c, '09-menu-modo.png');
+
   // 03 · chat del cliente con la tarjeta de presupuesto
   await laura.reload();
   await laura.waitForSelector('.msg--tarjeta');
@@ -191,7 +196,7 @@ async function pedir(contexto, { producto, medidas, terminacion, nombre, telefon
     await p.fill('#username', USER);
     await p.fill('#password', PASS);
     await p.click('button[type=submit]');
-    await p.waitForURL('**/panel/pedidos');
+    await p.waitForURL('**/panel/resumen');
     return ctx;
   })()).pages()[0];
   await hm.goto(`${BASE}/panel/pedidos`);
@@ -220,6 +225,11 @@ async function pedir(contexto, { producto, medidas, terminacion, nombre, telefon
   await h.goto(`${BASE}/panel/materiales`);
   await h.waitForSelector('.fila-aviso');
   await foto(h, '07-panel-materiales.png', { clip: { x: 0, y: 0, width: 1000, height: 560 }, fullPage: true });
+
+  // 10 · resumen del vendedor (escritorio)
+  await h.goto(`${BASE}/panel/resumen`);
+  await h.waitForSelector('.kpis');
+  await foto(h, '10-panel-resumen.png', { fullPage: true });
 
   await b.close();
 

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head><title>Contacto</title></head>
+<body>
+<main class="contenedor">
+    <h1 class="titulo">Contacto</h1>
+
+    <section class="tarjeta">
+        <h2 class="titulo">Escribinos por WhatsApp</h2>
+        <div th:if="${herreria != null and herreria.telefonoWhatsapp != null}">
+            <p class="texto-secundario">Te respondemos lo antes posible.</p>
+            <a class="boton boton--primario boton--bloque" target="_blank" rel="noopener"
+               th:href="'https://wa.me/' + ${herreria.telefonoWhatsapp} + '?text=' + ${#uris.escapeQueryParam('Hola, quiero consultar por un trabajo de herrería.')}">
+                <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19L4 20z"/></svg>
+                Abrir WhatsApp
+            </a>
+        </div>
+        <p class="texto-secundario" th:unless="${herreria != null and herreria.telefonoWhatsapp != null}">Todavía no hay un número de WhatsApp cargado. Podés pedir tu presupuesto desde la app y chatear con el herrero.</p>
+    </section>
+
+    <section class="tarjeta datos" th:if="${herreria != null}">
+        <h2 class="titulo">Datos útiles</h2>
+        <dl>
+            <dt th:if="${herreria.zonaTrabajo != null}">Zona</dt>
+            <dd th:if="${herreria.zonaTrabajo != null}" th:text="'Trabajamos en ' + ${herreria.zonaTrabajo}">Zona</dd>
+            <dt th:if="${herreria.diasValidezPresupuesto != null}">Validez</dt>
+            <dd th:if="${herreria.diasValidezPresupuesto != null}" th:text="'Los presupuestos duran ' + ${herreria.diasValidezPresupuesto} + ' días'">15 días</dd>
+            <dt th:if="${herreria.condicionesPago != null}">Pago</dt>
+            <dd th:if="${herreria.condicionesPago != null}" th:text="${herreria.condicionesPago}">Condiciones</dd>
+        </dl>
+    </section>
+
+    <a class="boton boton--bloque boton--separado" th:href="@{/pedir}">Pedir presupuesto</a>
+    <a class="boton boton--bloque" th:href="@{/preguntas}">Preguntas frecuentes</a>
+</main>
+</body>
+</html>

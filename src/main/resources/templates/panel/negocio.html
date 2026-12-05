@@ -24,8 +24,8 @@
                 <span class="error" th:if="${#fields.hasErrors('telefonoWhatsapp')}" th:errors="*{telefonoWhatsapp}"></span>
             </div>
             <div class="campo">
-                <label for="zonaTrabajo">Zona de trabajo</label>
-                <input type="text" th:field="*{zonaTrabajo}" maxlength="200" placeholder="Ej. Zona Oeste y CABA">
+                <label for="zonaTrabajo">Zona de trabajo (se muestra como "Trabajamos en …")</label>
+                <input type="text" th:field="*{zonaTrabajo}" maxlength="200" placeholder="Ej. toda la Argentina">
                 <span class="error" th:if="${#fields.hasErrors('zonaTrabajo')}" th:errors="*{zonaTrabajo}"></span>
             </div>
             <div class="campo">

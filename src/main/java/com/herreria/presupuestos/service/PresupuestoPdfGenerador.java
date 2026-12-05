@@ -78,7 +78,7 @@ public class PresupuestoPdfGenerador {
 
         Paragraph textoNegocio = new Paragraph();
         textoNegocio.add(new Chunk(d.herreriaNombre(), fuente(18, Font.BOLD, OSCURO)));
-        if (hay(d.herreriaZona())) textoNegocio.add(new Chunk("\n" + d.herreriaZona(), fuente(9, Font.NORMAL, GRIS)));
+        if (hay(d.herreriaZona())) textoNegocio.add(new Chunk("\nTrabajamos en " + d.herreriaZona(), fuente(9, Font.NORMAL, GRIS)));
         if (hay(d.herreriaTelefono())) textoNegocio.add(new Chunk("\nWhatsApp: " + d.herreriaTelefono(), fuente(9, Font.NORMAL, GRIS)));
         PdfPCell celdaTexto = sinBorde(textoNegocio);
         celdaTexto.setVerticalAlignment(Element.ALIGN_MIDDLE);

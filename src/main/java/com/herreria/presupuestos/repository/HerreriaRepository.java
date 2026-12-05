@@ -13,7 +13,8 @@ public interface HerreriaRepository extends JpaRepository<Herreria, Long> {
     @Query("""
             select new com.herreria.presupuestos.dto.HerreriaPublicaDto(
                 h.nombre, h.zonaTrabajo, h.telefonoWhatsapp,
-                case when h.logoContentType is null then false else true end)
+                case when h.logoContentType is null then false else true end,
+                h.diasValidezPresupuesto, h.condicionesPago)
             from Herreria h where h.id = :id""")
     Optional<HerreriaPublicaDto> publica(Long id);
 }
