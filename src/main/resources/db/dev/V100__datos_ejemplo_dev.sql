@@ -1,4 +1,6 @@
--- SOLO perfil dev (carpeta db/dev). En prod la base arranca vacía y el herrero la completa.
+-- Datos de EJEMPLO (carpeta db/dev). Se cargan en el perfil dev y, si se pide, en producción (modo demo):
+-- SPRING_FLYWAY_LOCATIONS=classpath:db/migration,classpath:db/dev. Por defecto, prod arranca vacía.
+-- SQL estándar: corre igual en H2 (dev) y en PostgreSQL.
 -- Se insertan sin ids fijos y las relaciones se resuelven por nombre, para no desfasar las secuencias.
 
 INSERT INTO herreria (id, nombre, telefono_whatsapp, zona_trabajo, dias_validez_presupuesto, condiciones_pago)
@@ -10,8 +12,8 @@ INSERT INTO configuracion_general (id, margen_ganancia_pct, redondeo) VALUES (1,
 INSERT INTO material (nombre, unidad_compra, contenido_unidad_compra, precio, fecha_actualizacion) VALUES
  ('Caño 20x20',          'BARRA',   6,    9500.00,  CURRENT_TIMESTAMP),
  ('Caño 40x40',          'BARRA',   6,   21000.00,  CURRENT_TIMESTAMP),
- ('Planchuela 1 1/4',    'BARRA',   6,    8200.00,  DATEADD('DAY', -40, CURRENT_TIMESTAMP)),
- ('Hierro redondo 10 mm','BARRA',   12,  14500.00,  DATEADD('DAY', -45, CURRENT_TIMESTAMP)),
+ ('Planchuela 1 1/4',    'BARRA',   6,    8200.00,  CURRENT_TIMESTAMP - INTERVAL '40' DAY),
+ ('Hierro redondo 10 mm','BARRA',   12,  14500.00,  CURRENT_TIMESTAMP - INTERVAL '45' DAY),
  ('Chapa N.º 18',        'PLANCHA', 2.88, 52000.00, CURRENT_TIMESTAMP);
 
 INSERT INTO terminacion (nombre, tipo_precio, valor, activa) VALUES

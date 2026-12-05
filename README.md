@@ -128,6 +128,7 @@ Nada sensible está en el código ni en el repositorio. Hay una plantilla en [`.
 | `PORT` | No | Puerto HTTP. Render lo define solo; por defecto 8080 |
 | `SPRING_PROFILES_ACTIVE` | No | `prod` ya viene activado en el Dockerfile; en local el defecto es `dev` |
 | `JAVA_OPTS` | No | Opciones de la JVM (el Dockerfile ya trae valores para 512 MB) |
+| `SPRING_FLYWAY_LOCATIONS` | No | **Modo demo:** con el valor `classpath:db/migration,classpath:db/dev` la base arranca con el catálogo de ejemplo (ver abajo) |
 
 Si falta `ADMIN_USER` / `ADMIN_PASSWORD` (o la contraseña es corta) la aplicación **se niega a arrancar** con un mensaje claro, para no publicar un panel sin protección.
 
@@ -150,6 +151,15 @@ No hay que crear tablas: Flyway las crea solo al primer arranque.
 4. Desplegá. Cuando esté **Live**, entrá a `https://<tu-servicio>.onrender.com/panel`, iniciá sesión y completá el primer ingreso guiado.
 
 Render pasa el puerto en `PORT` y la app lo lee. Cada `git push` vuelve a desplegar (`autoDeploy`).
+
+### Modo demo (catálogo de ejemplo en producción)
+Por defecto la base de producción arranca **vacía** y el primer ingreso guiado te pide cargar todo. Para mostrar la app funcionando desde el primer minuto, definí en Render esta variable de entorno y volvé a desplegar:
+
+```
+SPRING_FLYWAY_LOCATIONS = classpath:db/migration,classpath:db/dev
+```
+
+Flyway carga entonces los mismos datos de ejemplo del modo desarrollo: una herrería de ejemplo, 5 materiales (dos con el precio desactualizado), 3 terminaciones y 4 trabajos (portón, reja, escalera y baranda). Después editás todo desde el panel: **Mi herrería** (nombre, WhatsApp, margen), **Materiales**, **Terminaciones** y **Productos**. Los datos de ejemplo se cargan una sola vez; lo que cambies después no se pisa al reiniciar.
 
 ### Cosas a tener en cuenta del plan gratuito
 - **Render duerme el servicio tras ~15 min sin tráfico**: el primer acceso tarda cerca de un minuto en despertar y los chats abiertos se reconectan solos.
