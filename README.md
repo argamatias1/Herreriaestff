@@ -2,6 +2,9 @@
 
 [![CI](https://github.com/argamatias1/Herreriaestff/actions/workflows/ci.yml/badge.svg)](https://github.com/argamatias1/Herreriaestff/actions/workflows/ci.yml)
 
+**Demo en vivo:** https://herreria-presupuestos.onrender.com  
+<sub>Está en el plan gratuito de Render: si nadie la visitó en los últimos ~15 minutos, la primera carga tarda 1 o 2 minutos en "despertar". El panel del herrero (`/panel`) pide usuario y contraseña.</sub>
+
 Aplicación web para una herrería: los clientes piden presupuestos de trabajos en hierro, ven un **precio estimado al instante** y **chatean en tiempo real** con el herrero; el herrero gestiona pedidos, productos, materiales y precios desde un panel, y envía el presupuesto final en **PDF**.
 
 Proyecto de portafolio hecho con **Java 21 + Spring Boot 3**, pensado para el celular (mobile-first) y para correr en un servidor chico (512 MB).
